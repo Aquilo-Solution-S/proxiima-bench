@@ -126,7 +126,8 @@
 {\LARGE\sffamily\bfseries\color{ink} Substrate Before Synthesis:\\[0.18em]
 \Large\sffamily\bfseries\color{navy} Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity}\\[0.9em]
 {\normalsize\sffamily\bfseries\color{ink} Heinrich von Helmolt}\\[0.15em]
-{\small\sffamily\color{slate} Aquilo \hspace{0.45em}$\cdot$\hspace{0.45em} \texttt{heinrich.vonhelmolt@aquilo-solutions.com}}\\[0.55em]
+{\small\sffamily\color{slate} Aquilo Solution.S GmbH, Germany}\\[0.1em]
+{\small\sffamily\color{slate} \texttt{heinrich.vonhelmolt@aquilo-solutions.com}}\\[0.55em]
 {\color{rulegray}\rule{\linewidth}{0.6pt}}
 
 \begin{abstractcard}
@@ -707,7 +708,7 @@ Six methodological boundaries define the exact scope of our empirical claims:
 (6)~\emph{Storage conformance vs.\ end-to-end utility}: \proxiima{}'s Lean~4 specification and Rust/PostgreSQL stateful invariant oracle verify write-time storage rules rather than downstream decision quality, and opposing-holder Perspective readback (I3) awaits an end-to-end agent evaluation witness.
 
 \paragraph{Conflict-of-Interest, Use of AI Systems, and Artifact Availability.}
-This work was conducted by the author of \proxiima{} at Aquilo.
+The author developed \proxiima{} and conducted this study at Aquilo, where he is a co-founder and chief technology officer (CTO).
 To mitigate confirmation bias, QA and embedding protocols were pre-specified in repository commits prior to full runs, all scores and paired contrasts were independently recomputed from saved raw outputs via deterministic verifiers ($16{,}860/16{,}860$ reader-prompt hashes verified), a cross-family primary judge plus a secondary judge scored all 15 QA runs (BEMULA used same-family Anthropic judges), negative and failed pre-specified findings are reported prominently, and the full dataset, code invariants, and manuscript underwent independent read-only adversarial verification.
 \emph{Use of AI systems:} language models served explicitly in four roles: as evaluated readers (\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}), as automated judges (\texttt{codex:gpt-6.2-astra@low}, \texttt{claude-haiku-5-5}, and \texttt{claude-sonnet-5-5} on BEMULA), as independent read-only code/numerical and narrative peer reviewers (separate model instances across distinct families), and for drafting and verification assistance under author supervision.
 \emph{Artifacts and deployment setting:} the \proxiima{} storage engine, its Lean~4 formal specification, and its Rust/PostgreSQL invariant oracle are open source at \url{https://github.com/Aquilo-Solution-S/Proxiima} (evaluated storage-core revision \texttt{41d1adb80}); the open-source runtime is also deployed internally across active multi-agent engineering workflows, providing the operational setting for our follow-up study of the upper layers.

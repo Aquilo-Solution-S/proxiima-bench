@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "von Helmolt"
     given-names: "Heinrich"
-    affiliation: "Aquilo"
+    affiliation: "Aquilo Solution.S GmbH, Germany"
 repository-code: "https://github.com/Aquilo-Solution-S/proxiima-bench"
 preferred-citation:
   type: unpublished
@@ -13,7 +13,7 @@ preferred-citation:
   authors:
     - family-names: "von Helmolt"
       given-names: "Heinrich"
-      affiliation: "Aquilo"
+      affiliation: "Aquilo Solution.S GmbH, Germany"
   year: 2026
   month: 12
   url: "https://github.com/Aquilo-Solution-S/proxiima-bench/blob/main/paper/main.pdf"
