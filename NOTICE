@@ -1,0 +1,21 @@
+Proxiima Bench
+
+The Apache License, Version 2.0 in LICENSE covers the original benchmark
+code, including the analysis and figure-generation code, tests, scripts
+and local benchmark host. The manuscript, its figures and bibliography,
+the protocols, the result records, upstream datasets and third-party
+material are outside this grant.
+
+LongMemEval prompt templates in harness/proxima_bench/prompts.py
+Copyright (c) 2024 Di Wu
+MIT, see LICENSES/LongMemEval.txt
+https://github.com/xiaowu0162/LongMemEval
+
+Mem0 evaluation templates in harness/proxima_bench/suites/locomo_prompts.py
+Copyright 2023 Taranjeet Singh
+Apache-2.0, see LICENSES/Mem0.txt
+https://github.com/mem0ai/mem0/tree/aae5989e78a6188b3b047c104d960c9ad0927e75/evaluation
+The prompts have been extracted into a Python module with local formatting code.
+
+See docs/data.md for upstream benchmark attribution and the transformations
+used to prepare the released records. Upstream projects retain their own terms.

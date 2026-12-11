@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite Substrate Before Synthesis when using these benchmark results."
+title: "Proxiima Bench"
+type: software
+authors:
+  - family-names: "von Helmolt"
+    given-names: "Heinrich"
+    affiliation: "Aquilo"
+repository-code: "https://github.com/Aquilo-Solution-S/proxiima-bench"
+preferred-citation:
+  type: unpublished
+  title: "Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity"
+  authors:
+    - family-names: "von Helmolt"
+      given-names: "Heinrich"
+      affiliation: "Aquilo"
+  year: 2026
+  month: 12
+  url: "https://github.com/Aquilo-Solution-S/proxiima-bench/blob/main/paper/main.pdf"

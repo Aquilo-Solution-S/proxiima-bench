@@ -1,0 +1,253 @@
+{
+  "c1": {
+    "turn_any@20": 0.989362,
+    "ndcg_turn@10": 0.69423,
+    "turn_complete@20": 0.850575,
+    "session_any@10": 0.968085,
+    "mrr_turn@10": 0.632092
+  },
+  "c2_quantisation": {
+    "results": {
+      "held_out_facts/o5k/sq8_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 5000,
+        "top20_overlap": 0.9995,
+        "top20_overlap_within_tie": 0.9995,
+        "top20_overlap_min": 0.9,
+        "queries_with_full_overlap": 991,
+        "top1_agreement": 0.999,
+        "same_order": 0.991
+      },
+      "held_out_facts/o5k/sq8_rescore_limit200": {
+        "n": 1000,
+        "owner_size": 5000,
+        "top20_overlap": 0.9999,
+        "top20_overlap_within_tie": 0.9999,
+        "top20_overlap_min": 0.95,
+        "queries_with_full_overlap": 998,
+        "top1_agreement": 1.0,
+        "same_order": 0.998
+      },
+      "held_out_facts/o5k/qdrant_exact_limit20": {
+        "n": 1000,
+        "owner_size": 5000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 1000,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "held_out_facts/o5k/sq8_no_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 5000,
+        "top20_overlap": 0.9916,
+        "top20_overlap_within_tie": 0.9916,
+        "top20_overlap_min": 0.9,
+        "queries_with_full_overlap": 837,
+        "top1_agreement": 0.99,
+        "same_order": 0.171
+      },
+      "held_out_facts/o50k/sq8_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 50000,
+        "top20_overlap": 0.9981,
+        "top20_overlap_within_tie": 0.9981,
+        "top20_overlap_min": 0.75,
+        "queries_with_full_overlap": 974,
+        "top1_agreement": 0.999,
+        "same_order": 0.974
+      },
+      "held_out_facts/o50k/sq8_rescore_limit200": {
+        "n": 1000,
+        "owner_size": 50000,
+        "top20_overlap": 0.999,
+        "top20_overlap_within_tie": 0.999,
+        "top20_overlap_min": 0.85,
+        "queries_with_full_overlap": 985,
+        "top1_agreement": 1.0,
+        "same_order": 0.985
+      },
+      "held_out_facts/o50k/qdrant_exact_limit20": {
+        "n": 1000,
+        "owner_size": 50000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 1000,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "held_out_facts/o50k/sq8_no_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 50000,
+        "top20_overlap": 0.9901,
+        "top20_overlap_within_tie": 0.9901,
+        "top20_overlap_min": 0.75,
+        "queries_with_full_overlap": 818,
+        "top1_agreement": 0.995,
+        "same_order": 0.237
+      },
+      "cached_questions/o5k/sq8_rescore_limit20": {
+        "n": 500,
+        "owner_size": 5000,
+        "top20_overlap": 0.9964,
+        "top20_overlap_within_tie": 0.9964,
+        "top20_overlap_min": 0.9,
+        "queries_with_full_overlap": 469,
+        "top1_agreement": 1.0,
+        "same_order": 0.938
+      },
+      "cached_questions/o5k/sq8_rescore_limit200": {
+        "n": 500,
+        "owner_size": 5000,
+        "top20_overlap": 0.9985,
+        "top20_overlap_within_tie": 0.9985,
+        "top20_overlap_min": 0.9,
+        "queries_with_full_overlap": 487,
+        "top1_agreement": 1.0,
+        "same_order": 0.974
+      },
+      "cached_questions/o5k/qdrant_exact_limit20": {
+        "n": 500,
+        "owner_size": 5000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 500,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "cached_questions/o5k/sq8_no_rescore_limit20": {
+        "n": 500,
+        "owner_size": 5000,
+        "top20_overlap": 0.9856,
+        "top20_overlap_within_tie": 0.9856,
+        "top20_overlap_min": 0.9,
+        "queries_with_full_overlap": 367,
+        "top1_agreement": 0.992,
+        "same_order": 0.12
+      },
+      "cached_questions/o50k/sq8_rescore_limit20": {
+        "n": 500,
+        "owner_size": 50000,
+        "top20_overlap": 0.9952,
+        "top20_overlap_within_tie": 0.9952,
+        "top20_overlap_min": 0.8,
+        "queries_with_full_overlap": 462,
+        "top1_agreement": 0.998,
+        "same_order": 0.924
+      },
+      "cached_questions/o50k/sq8_rescore_limit200": {
+        "n": 500,
+        "owner_size": 50000,
+        "top20_overlap": 0.997,
+        "top20_overlap_within_tie": 0.997,
+        "top20_overlap_min": 0.85,
+        "queries_with_full_overlap": 477,
+        "top1_agreement": 0.998,
+        "same_order": 0.954
+      },
+      "cached_questions/o50k/qdrant_exact_limit20": {
+        "n": 500,
+        "owner_size": 50000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 500,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "cached_questions/o50k/sq8_no_rescore_limit20": {
+        "n": 500,
+        "owner_size": 50000,
+        "top20_overlap": 0.9848,
+        "top20_overlap_within_tie": 0.9848,
+        "top20_overlap_min": 0.8,
+        "queries_with_full_overlap": 359,
+        "top1_agreement": 0.984,
+        "same_order": 0.14
+      },
+      "held_out_facts/o100k/sq8_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 100000,
+        "top20_overlap": 0.9979,
+        "top20_overlap_within_tie": 0.9979,
+        "top20_overlap_min": 0.8,
+        "queries_with_full_overlap": 971,
+        "top1_agreement": 1.0,
+        "same_order": 0.971
+      },
+      "held_out_facts/o100k/sq8_rescore_limit200": {
+        "n": 1000,
+        "owner_size": 100000,
+        "top20_overlap": 0.9988,
+        "top20_overlap_within_tie": 0.9988,
+        "top20_overlap_min": 0.85,
+        "queries_with_full_overlap": 980,
+        "top1_agreement": 1.0,
+        "same_order": 0.98
+      },
+      "held_out_facts/o100k/qdrant_exact_limit20": {
+        "n": 1000,
+        "owner_size": 100000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 1000,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "held_out_facts/o100k/sq8_no_rescore_limit20": {
+        "n": 1000,
+        "owner_size": 100000,
+        "top20_overlap": 0.9917,
+        "top20_overlap_within_tie": 0.9917,
+        "top20_overlap_min": 0.8,
+        "queries_with_full_overlap": 853,
+        "top1_agreement": 0.991,
+        "same_order": 0.268
+      },
+      "cached_questions/o100k/sq8_rescore_limit20": {
+        "n": 500,
+        "owner_size": 100000,
+        "top20_overlap": 0.9906,
+        "top20_overlap_within_tie": 0.9906,
+        "top20_overlap_min": 0.6,
+        "queries_with_full_overlap": 442,
+        "top1_agreement": 0.996,
+        "same_order": 0.884
+      },
+      "cached_questions/o100k/sq8_rescore_limit200": {
+        "n": 500,
+        "owner_size": 100000,
+        "top20_overlap": 0.9939,
+        "top20_overlap_within_tie": 0.9939,
+        "top20_overlap_min": 0.8,
+        "queries_with_full_overlap": 458,
+        "top1_agreement": 0.998,
+        "same_order": 0.916
+      },
+      "cached_questions/o100k/qdrant_exact_limit20": {
+        "n": 500,
+        "owner_size": 100000,
+        "top20_overlap": 1.0,
+        "top20_overlap_within_tie": 1.0,
+        "top20_overlap_min": 1.0,
+        "queries_with_full_overlap": 500,
+        "top1_agreement": 1.0,
+        "same_order": 1.0
+      },
+      "cached_questions/o100k/sq8_no_rescore_limit20": {
+        "n": 500,
+        "owner_size": 100000,
+        "top20_overlap": 0.9831,
+        "top20_overlap_within_tie": 0.9831,
+        "top20_overlap_min": 0.6,
+        "queries_with_full_overlap": 369,
+        "top1_agreement": 0.968,
+        "same_order": 0.17
+      }
+    }
+  }
+}

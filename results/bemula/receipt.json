@@ -1,0 +1,32 @@
+{
+  "spec": {
+    "suite": "bemula",
+    "answer_model": "claude-haiku-5-5",
+    "judge_model": "claude-haiku-5-5",
+    "second_judge_model": "claude-sonnet-5-5",
+    "k": 20,
+    "seed": 42,
+    "adapter": "proxiima-fap"
+  },
+  "retrieval": {
+    "search_mode": "hybrid",
+    "search_kind": "fact",
+    "embed_model": "mistral-embed",
+    "embed_dim": 1024,
+    "proxiima_retrieval": {
+      "fact_k": 20,
+      "abstraction_k": 5,
+      "perspective_k": 2,
+      "expand_origins_from_abs": 0,
+      "max_origin_facts": 0
+    },
+    "proxiima_consolidation": {
+      "strategy": "bemula-sessions"
+    },
+    "proxiima_cascade": {
+      "discover_echo_turns": true,
+      "echo_search_k": 10,
+      "echo_verifier": "lexical_echo"
+    }
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "paper": "Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity",
+  "bib_file": "paper/references.bib",
+  "verified_date": "2026-12-07",
+  "references": [
+    {
+      "citation_id": "moreau2013prov",
+      "category": "foundational",
+      "title": "PROV-DM: The PROV Data Model",
+      "authors": "Moreau, Luc; Missier, Paolo (eds.)",
+      "year": 2013,
+      "venue": "W3C Recommendation (30 April 2013)",
+      "canonical_url": "https://www.w3.org/TR/prov-dm/",
+      "open_access": true,
+      "fetch_url": "https://www.w3.org/TR/prov-dm/",
+      "local_file": "moreau2013prov.html",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 2.1",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Section 5.2.1 Derivation (wasDerivedFrom): 'A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity.' Maps conceptually to FAP+G typed origins.",
+        "Section 5.2.2 Revision (prov:Revision): 'A revision is a derivation for which the resulting entity is a revised version of some original.' Maps conceptually to append-only series revision (I1).",
+        "Section 5.3.2 Attribution (wasAttributedTo): 'Attribution is the ascribing of an entity to an agent.' Maps conceptually to holder-scoped Perspective attribution (I3)."
+      ]
+    },
+    {
+      "citation_id": "sumers2024coala",
+      "category": "foundational",
+      "title": "Cognitive Architectures for Language Agents",
+      "authors": "Sumers, Theodore R.; Yao, Shunyu; Narasimhan, Karthik; Griffiths, Thomas L.",
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research (TMLR, 02/2024) / arXiv:2309.02427",
+      "canonical_url": "https://arxiv.org/abs/2309.02427",
+      "doi": "10.48550/arXiv.2309.02427",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2309.02427.pdf",
+      "local_file": "sumers2024coala.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 2.1",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Section 4.1 Memory (pp. 9-10): Decomposes language-agent memory into short-term working memory and long-term episodic, semantic, and procedural memory.",
+        "Working memory (p. 9): 'maintains active and readily available information as symbolic variables for the current decision cycle... perceptual inputs, active knowledge... and other core information carried over from the previous decision cycle (e.g., agent's active goals).'",
+        "Episodic memory (p. 9) and Semantic memory (pp. 9-10): Past experiences/event flows vs. generalized knowledge about the world and self (structural parallel to Facts vs. Abstractions).",
+        "Procedural memory (p. 10): 'implicit knowledge stored in the LLM weights, and explicit knowledge written in the agent's code' (aligns with Section 2.1 boundary between explicit workflows stored in FAP+G and non-declarative weights/runtime outside the store)."
+      ]
+    },
+    {
+      "citation_id": "rao1995bdi",
+      "category": "foundational",
+      "title": "BDI Agents: From Theory to Practice",
+      "authors": "Rao, Anand S.; Georgeff, Michael P.",
+      "year": 1995,
+      "venue": "Proceedings of the First International Conference on Multi-Agent Systems (ICMAS-95), pp. 312-319",
+      "canonical_url": "https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf",
+      "open_access": true,
+      "fetch_url": "https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf",
+      "local_file": "rao1995bdi.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 2.1",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "pp. 313-314 ('The System and its Environment'): Distinguishes informational state (beliefs), motivational state (desires), and committed courses of action (intentions) for resource-bounded agents in dynamic environments.",
+        "p. 316 ('BDI Logics'): Defines commitment termination policies (blindly-committed, single-minded, open-minded) governing how commitments respond to belief/desire changes.",
+        "p. 317 (PRS/dMARS): Represents active commitments via hierarchical subgoal/plan structures (contextual antecedent to separating epistemic state from hierarchical Goals in FAP+G, without implementing BDI modal logic)."
+      ]
+    },
+    {
+      "citation_id": "scoville1957hm",
+      "category": "foundational",
+      "title": "Loss of Recent Memory After Bilateral Hippocampal Lesions",
+      "authors": "Scoville, William Beecher; Milner, Brenda",
+      "year": 1957,
+      "venue": "Journal of Neurology, Neurosurgery, and Psychiatry, 20(1):11-21",
+      "canonical_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC497229/",
+      "doi": "10.1136/jnnp.20.1.11",
+      "open_access": false,
+      "fetch_url": null,
+      "local_file": "scoville1957hm.pdf",
+      "verification_status": "metadata-and-secondary",
+      "cited_in_paper": [
+        "Section 2.1"
+      ],
+      "exact_places_used": [
+        "Core 1957 clinical finding (Patient H.M.): Following bilateral medial temporal lobe resection, H.M. retained immediate memory/working capacity and prior intelligence while losing the ability to consolidate new declarative long-term memories. Note: motor/mirror-drawing implicit skill learning was later demonstrated by Milner (1962) and is intentionally omitted from our 1957 citation."
+      ]
+    },
+    {
+      "citation_id": "vaswani2017attention",
+      "category": "llm-retrieval",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, Ashish; Shazeer, Noam; Parmar, Niki; Uszkoreit, Jakob; Jones, Llion; Gomez, Aidan N.; Kaiser, Lukasz; Polosukhin, Illia",
+      "year": 2017,
+      "venue": "NeurIPS 30 / arXiv:1706.03762",
+      "canonical_url": "https://arxiv.org/abs/1706.03762",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/1706.03762.pdf",
+      "local_file": "vaswani2017attention.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 1"
+      ],
+      "exact_places_used": [
+        "Section 2 (p. 2) & Section 3.2.1 (p. 4): Self-attention relates different positions of a single sequence to compute its representation within a forward pass."
+      ]
+    },
+    {
+      "citation_id": "liu2024lost",
+      "category": "llm-retrieval",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Liu, Nelson F.; Lin, Kevin; Hewitt, John; Paranjape, Ashwin; Bevilacqua, Michele; Petroni, Fabio; Liang, Percy",
+      "year": 2024,
+      "venue": "TACL 12:157-173 / arXiv:2307.03172",
+      "canonical_url": "https://arxiv.org/abs/2307.03172",
+      "doi": "10.1162/tacl_a_00638",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2307.03172.pdf",
+      "local_file": "liu2024lost.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 1",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract & Section 3 (p. 1): U-shaped performance curve over long input contexts — primacy and recency bias, with significant degradation when relevant information sits in the middle of the context."
+      ]
+    },
+    {
+      "citation_id": "park2023generative",
+      "category": "agent-memory",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "authors": "Park, Joon Sung; O'Brien, Joseph C.; Cai, Carrie J.; Morris, Meredith Ringel; Liang, Percy; Bernstein, Michael S.",
+      "year": 2023,
+      "venue": "arXiv:2304.03442v2 (UIST 2023)",
+      "canonical_url": "https://arxiv.org/abs/2304.03442v2",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2304.03442v2.pdf",
+      "local_file": "park2023generative.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Section 4.1 (p. 2) & Figure 7 (p. 10): Observation memory stream combined with a hierarchical reflection tree synthesized recursively from leaf observations."
+      ]
+    },
+    {
+      "citation_id": "packer2023memgpt",
+      "category": "agent-memory",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "authors": "Packer, Charles; Wooders, Sarah; Lin, Kevin; Fang, Vivian; Patil, Shishir G.; Stoica, Ion; Gonzalez, Joseph E.",
+      "year": 2023,
+      "venue": "arXiv:2310.08560v2",
+      "canonical_url": "https://arxiv.org/abs/2310.08560v2",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2310.08560v2.pdf",
+      "local_file": "packer2023memgpt.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1) & Section 2 (p. 2): Virtual context management paging between main context (LLM prompt tokens) and external/archival storage."
+      ]
+    },
+    {
+      "citation_id": "sarthi2024raptor",
+      "category": "llm-retrieval",
+      "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+      "authors": "Sarthi, Parth; Abdullah, Salman; Tuli, Aditi; Khanna, Shubh; Goldie, Anna; Manning, Christopher D.",
+      "year": 2024,
+      "venue": "arXiv:2401.18059v1 (ICLR 2024)",
+      "canonical_url": "https://arxiv.org/abs/2401.18059v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2401.18059v1.pdf",
+      "local_file": "sarthi2024raptor.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): 'recursively embedding, clustering, and summarizing chunks of text, constructing a tree with differing levels of summarization from the bottom up.'"
+      ]
+    },
+    {
+      "citation_id": "edge2024graphrag",
+      "category": "llm-retrieval",
+      "title": "From Local to Global: A GraphRAG Approach to Query-Focused Summarization",
+      "authors": "Edge, Darren; Trinh, Ha; Cheng, Newman; Bradley, Joshua; Chao, Alex; Mody, Apurva; Truitt, Steven; Metropolitansky, Dasha; Ness, Robert Osazuwa; Larson, Jonathan",
+      "year": 2024,
+      "venue": "arXiv:2404.16130v2 (v2 revised Feb 2025)",
+      "canonical_url": "https://arxiv.org/abs/2404.16130v2",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2404.16130v2.pdf",
+      "local_file": "edge2024graphrag.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): Derives an entity knowledge graph and pregenerates community summaries for global query-focused sensemaking."
+      ]
+    },
+    {
+      "citation_id": "wu2024longmemeval",
+      "category": "benchmark",
+      "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+      "authors": "Wu, Di; Wang, Hongwei; Yu, Wenhao; Zhang, Yuwei; Chang, Kai-Wei; Yu, Dong",
+      "year": 2024,
+      "venue": "ICLR 2025 / arXiv:2410.10813v2",
+      "canonical_url": "https://arxiv.org/abs/2410.10813v2",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2410.10813v2.pdf",
+      "local_file": "wu2024longmemeval.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): 500 questions across five core long-term memory abilities; memory design optimizations including 'session decomposition for value granularity, fact-augmented key expansion for indexing, and time-aware query expansion'.",
+        "Evaluation tables audited in docs/competitor-numbers.md [q24-q25]: Full-history GPT-4o 60.6% (64.0% with Chain-of-Note)."
+      ]
+    },
+    {
+      "citation_id": "maharana2024locomo",
+      "category": "benchmark",
+      "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+      "authors": "Maharana, Adyasha; Lee, Dong-Ho; Tulyakov, Sergey; Bansal, Mohit; Barbieri, Francesco; Fang, Yuwei",
+      "year": 2024,
+      "venue": "ACL 2024 / arXiv:2402.17753v1",
+      "canonical_url": "https://arxiv.org/abs/2402.17753v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2402.17753v1.pdf",
+      "local_file": "maharana2024locomo.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Section 3 (p. 3) & dataset statistics (p. 7): 10 very long multi-session conversations with five QA reasoning categories (single-hop, multi-hop, temporal, commonsense/open-domain, and adversarial)."
+      ]
+    },
+    {
+      "citation_id": "rasmussen2025zep",
+      "category": "agent-memory",
+      "title": "Zep: A Temporal Knowledge Graph Architecture for Agent Memory",
+      "authors": "Rasmussen, Preston; Paliychuk, Pavlo; Beauvais, Travis; Ryan, Jack; Chalef, Daniel",
+      "year": 2025,
+      "venue": "arXiv:2501.13956v1",
+      "canonical_url": "https://arxiv.org/abs/2501.13956v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2501.13956v1.pdf",
+      "local_file": "rasmussen2025zep.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Section 2 (p. 2): Bi-temporal knowledge graph (Graphiti) tracking event timeline T and ingestion timeline T', linked to raw episodes.",
+        "Table / p. 7 (audited in docs/competitor-numbers.md [q26-q28]): LongMemEval-S 71.2% with gpt-4o (1.6k tokens, 2.58 s) vs. 63.8% gpt-4o-mini and 60.2% full-context gpt-4o."
+      ]
+    },
+    {
+      "citation_id": "xu2025amem",
+      "category": "agent-memory",
+      "title": "A-MEM: Agentic Memory for LLM Agents",
+      "authors": "Xu, Wujiang; Liang, Zujie; Mei, Kai; Gao, Hang; Tan, Juntao; Zhang, Yongfeng",
+      "year": 2025,
+      "venue": "arXiv:2502.12110v11",
+      "canonical_url": "https://arxiv.org/abs/2502.12110v11",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2502.12110v11.pdf",
+      "local_file": "xu2025amem.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): Zettelkasten-inspired dynamic indexing and linking of evolving structured memory notes."
+      ]
+    },
+    {
+      "citation_id": "chhikara2025mem0",
+      "category": "agent-memory",
+      "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+      "authors": "Chhikara, Prateek; Khant, Dev; Aryan, Saket; Singh, Taranjeet; Yadav, Deshraj",
+      "year": 2025,
+      "venue": "arXiv:2504.19413v1",
+      "canonical_url": "https://arxiv.org/abs/2504.19413v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2504.19413v1.pdf",
+      "local_file": "chhikara2025mem0.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Section 3 (p. 3): Extraction and update pipeline distilling dialogue into compact memory entries.",
+        "Table 2 (p. 11): Original LoCoMo evaluation J scores 66.88 (Mem0), 68.44 (Mem0+Graph), and 72.90 full-context baseline (gpt-4o-mini)."
+      ]
+    },
+    {
+      "citation_id": "li2025memos",
+      "category": "agent-memory",
+      "title": "MemOS: A Memory OS for AI System",
+      "authors": "Li, Zhiyu; Xi, Chenyang; Li, Chunyu; Chen, Ding; Chen, Boyu; Song, Shichao; Niu, Simin; et al.",
+      "year": 2025,
+      "venue": "arXiv:2507.03724v4",
+      "canonical_url": "https://arxiv.org/abs/2507.03724v4",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2507.03724v4.pdf",
+      "local_file": "li2025memos.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): Unifies 'plaintext, activation-based, and parameter-level memories' via MemCube units encapsulating content and metadata."
+      ]
+    },
+    {
+      "citation_id": "latimer2025hindsight",
+      "category": "agent-memory",
+      "title": "Hindsight Is 20/20: Building Agent Memory That Retains, Recalls, and Reflects",
+      "authors": "Latimer, Chris; Boschi, Nicolo; Neeser, Andrew; Bartholomew, Chris; Srivastava, Gaurav; Wang, Xuan; Ramakrishnan, Naren",
+      "year": 2025,
+      "venue": "arXiv:2512.12818v1",
+      "canonical_url": "https://arxiv.org/abs/2512.12818v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2512.12818v1.pdf",
+      "local_file": "latimer2025hindsight.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1) (audited in docs/competitor-numbers.md [q20, q41]): Three core operations (retain, recall, reflect); reports 91.4% on LongMemEval and 89.61% on LoCoMo with Gemini 3 Pro / GPT-OSS-120b."
+      ]
+    },
+    {
+      "citation_id": "wang2026memmachine",
+      "category": "agent-memory",
+      "title": "MemMachine: A Ground-Truth-Preserving Memory System for Personalized AI Agents",
+      "authors": "Wang, Shu; Yu, Edwin; Love, Oscar; Zhang, Tom; Wong, Tom; Scargall, Steve; Fan, Charles",
+      "year": 2026,
+      "venue": "arXiv:2604.04853v1",
+      "canonical_url": "https://arxiv.org/abs/2604.04853v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2604.04853v1.pdf",
+      "local_file": "wang2026memmachine.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Title & Table 1 (p. 1) (audited in docs/competitor-numbers.md [q22, q43]): Ground-truth-preserving design; prints 91.69% LoCoMo (gpt-4.1-mini) and 93.0% LongMemEval-S labeled 'Ablation best (gpt-5-mini)'."
+      ]
+    },
+    {
+      "citation_id": "xie2026bemula",
+      "category": "benchmark",
+      "title": "Can Agents Forget When Asked? A Benchmark for Memory Unlearning in LLM Agents",
+      "authors": "Xie, Bofan; Wang, Chaokun; Ge, Guanchen; Wang, Songyao; Niu, Fang; Zhang, Hang; Wang, Wei",
+      "year": 2026,
+      "venue": "arXiv:2610.18052v1",
+      "canonical_url": "https://arxiv.org/abs/2610.18052v1",
+      "open_access": true,
+      "fetch_url": "https://arxiv.org/pdf/2610.18052v1.pdf",
+      "local_file": "xie2026bemula.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 5.4",
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): Proposes BEMULA, a benchmark for memory unlearning in LLM agents comprising 50 multi-session dialogue instances, 135 forget requests of six types, and 1,742 test questions measuring forgetting efficacy and unforgotten retention."
+      ]
+    },
+    {
+      "citation_id": "bemula2026repo",
+      "category": "benchmark",
+      "title": "BEMULA Benchmark Implementation",
+      "authors": "BEMULA Authors",
+      "year": 2026,
+      "venue": "GitHub repository",
+      "canonical_url": "https://github.com/Nboxff/bemula-benchmark",
+      "open_access": true,
+      "fetch_url": "https://raw.githubusercontent.com/Nboxff/bemula-benchmark/main/README.md",
+      "local_file": "bemula2026repo_README.md",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 5.4"
+      ],
+      "exact_places_used": [
+        "Repository implementation and lite benchmark harness used for our archival 30-case BEMULA lite evaluation."
+      ]
+    },
+    {
+      "citation_id": "artetxe2020xquad",
+      "category": "benchmark",
+      "title": "On the Cross-Lingual Transferability of Monolingual Representations",
+      "authors": "Artetxe, Mikel; Ruder, Sebastian; Yogatama, Dani",
+      "year": 2020,
+      "venue": "ACL 2020, pp. 4623-4637",
+      "canonical_url": "https://aclanthology.org/2020.acl-main.421/",
+      "doi": "10.18653/v1/2020.acl-main.421",
+      "open_access": true,
+      "fetch_url": "https://aclanthology.org/2020.acl-main.421.pdf",
+      "local_file": "artetxe2020xquad.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Appendix C"
+      ],
+      "exact_places_used": [
+        "Abstract (p. 1): Introduces XQuAD, comprising '240 paragraphs and 1190 question-answer pairs from SQuAD v1.1 translated into ten languages by professional translators' (48 Wikipedia articles in data/xquad/xquad.{en,de}.json)."
+      ]
+    },
+    {
+      "citation_id": "cormack2009rrf",
+      "category": "method-formula",
+      "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+      "authors": "Cormack, Gordon V.; Clarke, Charles L. A.; Buettcher, Stefan",
+      "year": 2009,
+      "venue": "ACM SIGIR 2009, pp. 758-759",
+      "canonical_url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "doi": "10.1145/1571941.1572114",
+      "open_access": true,
+      "fetch_url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "local_file": "cormack2009rrf.pdf",
+      "verification_status": "read-primary",
+      "cited_in_paper": [
+        "Section 4"
+      ],
+      "exact_places_used": [
+        "Section 2 (p. 1): RRFscore(d) = sum_{r in R} 1 / (k + r(d)) with k = 60."
+      ]
+    },
+    {
+      "citation_id": "mcnemar1947note",
+      "category": "method-formula",
+      "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "authors": "McNemar, Quinn",
+      "year": 1947,
+      "venue": "Psychometrika, 12(2):153-157",
+      "canonical_url": "https://doi.org/10.1007/BF02295996",
+      "doi": "10.1007/BF02295996",
+      "open_access": false,
+      "fetch_url": null,
+      "local_file": "mcnemar1947note.pdf",
+      "verification_status": "formula-standard",
+      "cited_in_paper": [
+        "Section 4"
+      ],
+      "exact_places_used": [
+        "Standard paired-proportions significance test (exact two-sided binomial form on discordant counts)."
+      ]
+    },
+    {
+      "citation_id": "wilson1927probable",
+      "category": "method-formula",
+      "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+      "authors": "Wilson, Edwin B.",
+      "year": 1927,
+      "venue": "Journal of the American Statistical Association, 22(158):209-212",
+      "canonical_url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "doi": "10.1080/01621459.1927.10502953",
+      "open_access": false,
+      "fetch_url": null,
+      "local_file": "wilson1927probable.pdf",
+      "verification_status": "formula-standard",
+      "cited_in_paper": [
+        "Section 4"
+      ],
+      "exact_places_used": [
+        "Standard 95% Wilson binomial score confidence interval for single-arm proportions."
+      ]
+    },
+    {
+      "citation_id": "cohen1960kappa",
+      "category": "method-formula",
+      "title": "A Coefficient of Agreement for Nominal Scales",
+      "authors": "Cohen, Jacob",
+      "year": 1960,
+      "venue": "Educational and Psychological Measurement, 20(1):37-46",
+      "canonical_url": "https://doi.org/10.1177/001316446002000104",
+      "doi": "10.1177/001316446002000104",
+      "open_access": false,
+      "fetch_url": null,
+      "local_file": "cohen1960kappa.pdf",
+      "verification_status": "formula-standard",
+      "cited_in_paper": [
+        "Section 4"
+      ],
+      "exact_places_used": [
+        "Standard nominal inter-rater agreement coefficient kappa = (p_o - p_e) / (1 - p_e) computed between Codex and Haiku judges."
+      ]
+    },
+    {
+      "citation_id": "mastra2026om",
+      "category": "audit-primary",
+      "title": "Observational Memory",
+      "authors": "Barnes, Tyler",
+      "year": 2026,
+      "venue": "Mastra Research",
+      "canonical_url": "https://mastra.ai/research/observational-memory",
+      "open_access": true,
+      "fetch_url": "https://mastra.ai/research/observational-memory",
+      "local_file": "mastra2026om.html",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q32-q33]: LongMemEval-S 94.87% unweighted macro mean across six question types vs. 468/500 = 93.6% micro from printed per-type counts."
+      ]
+    },
+    {
+      "citation_id": "supermemory2026lme",
+      "category": "audit-primary",
+      "title": "Supermemory Benchmark Run: LongMemEval-S",
+      "authors": "Supermemory",
+      "year": 2026,
+      "venue": "Supermemory Research",
+      "canonical_url": "https://supermemory.ai/research/runs/longmemeval.md",
+      "open_access": true,
+      "fetch_url": "https://supermemory.ai/research/runs/longmemeval.md",
+      "local_file": "supermemory2026lme.md",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Verified primary evaluation page: 94.0% on LongMemEval-S (Sonnet 5.5, gpt-4o-2024-08-06 judge, 5,012 tokens, search p50 488 ms)."
+      ]
+    },
+    {
+      "citation_id": "supermemory2026locomo",
+      "category": "audit-primary",
+      "title": "Supermemory Benchmark Run: LoCoMo",
+      "authors": "Supermemory",
+      "year": 2026,
+      "venue": "Supermemory Research",
+      "canonical_url": "https://supermemory.ai/research/runs/locomo.md",
+      "open_access": true,
+      "fetch_url": "https://supermemory.ai/research/runs/locomo.md",
+      "local_file": "supermemory2026locomo.md",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q17]: 93.0% tuned vs. 92.6% untuned, candidly disclosing prompt tuning on 152 of 1,540 LoCoMo questions."
+      ]
+    },
+    {
+      "citation_id": "zep2026benchmarks",
+      "category": "audit-primary",
+      "title": "Zep Memory Benchmarks",
+      "authors": "Zep",
+      "year": 2026,
+      "venue": "Zep Research Page",
+      "canonical_url": "https://www.getzep.com/research/memory-benchmarks/",
+      "open_access": true,
+      "fetch_url": "https://www.getzep.com/research/memory-benchmarks/",
+      "local_file": "zep2026benchmarks.html",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 3",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q11, q29]: LongMemEval-S 90.2% (451/500) and LoCoMo 94.7% using gpt-5.4 reasoning medium + chain-of-thought grading."
+      ]
+    },
+    {
+      "citation_id": "letta2025blog",
+      "category": "audit-primary",
+      "title": "Benchmarking AI Agent Memory: Is a Filesystem All You Need?",
+      "authors": "Letta",
+      "year": 2025,
+      "venue": "Letta Blog",
+      "canonical_url": "https://www.letta.com/blog/benchmarking-ai-agent-memory",
+      "open_access": true,
+      "fetch_url": "https://www.letta.com/blog/benchmarking-ai-agent-memory",
+      "local_file": "letta2025blog.html",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q18]: Filesystem baseline reaches 74.0% on LoCoMo with gpt-4o-mini."
+      ]
+    },
+    {
+      "citation_id": "honcho2026evals",
+      "category": "audit-primary",
+      "title": "Honcho Memory Evaluations",
+      "authors": "Honcho",
+      "year": 2026,
+      "venue": "Honcho Evaluation Page",
+      "canonical_url": "https://honcho.dev/evals/",
+      "open_access": true,
+      "fetch_url": "https://honcho.dev/evals/",
+      "local_file": "honcho2026evals.html",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 7",
+        "Appendix B"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q19, q40]: LongMemEval-S 90.4% and LoCoMo 89.9% with claude-haiku-4.5."
+      ]
+    },
+    {
+      "citation_id": "emergence2025rag",
+      "category": "audit-primary",
+      "title": "SOTA on LongMemEval with RAG",
+      "authors": "Haley, Paul; Pickett, Marc; Hartman, Jeremy; Dixit, Prakhar",
+      "year": 2025,
+      "venue": "Emergence AI Blog",
+      "canonical_url": "https://www.emergence.ai/blog/sota-on-longmemeval-with-rag",
+      "open_access": true,
+      "fetch_url": "https://www.emergence.ai/blog/sota-on-longmemeval-with-rag",
+      "local_file": "emergence2025rag.html",
+      "verification_status": "audited-primary",
+      "cited_in_paper": [
+        "Section 7"
+      ],
+      "exact_places_used": [
+        "Audited in docs/competitor-numbers.md [q30-q31]: 86.0% internal model / 82.4% simple RAG on LongMemEval-S with gpt-4o-2024-08-06."
+      ]
+    }
+  ]
+}

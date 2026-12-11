@@ -1,0 +1,20 @@
+[package]
+name = "proxima-bench-host"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+
+[dependencies]
+proxiima = { path = "../engine/crates/proxiima", features = ["vector-qdrant"] }
+proxiima-core = { path = "../engine/crates/core" }
+proxiima-llm-openai-compat = { path = "../engine/crates/llm-openai-compat" }
+proxiima-mcp = { path = "../engine/apps/proxiima-mcp" }
+async-trait = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+uuid = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+debug = false

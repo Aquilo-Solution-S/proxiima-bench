@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "answers": 500,
+    "judged": 500,
+    "judged_secondary": 500,
+    "search_errors": 0,
+    "empty_retrievals": 0,
+    "degraded_to_lexical": 0,
+    "derived_hits": 0,
+    "broad_derived_hits": 0,
+    "malformed_primary": 0,
+    "malformed_secondary": 0
+  },
+  "qa": {
+    "overall_accuracy": 0.928,
+    "valid_only_accuracy": 0.928,
+    "judged_coverage": 1.0,
+    "malformed": 0,
+    "abstention_accuracy": 0.9333,
+    "per_type": {
+      "knowledge-update": {
+        "accuracy": 0.8974,
+        "n": 78
+      },
+      "multi-session": {
+        "accuracy": 0.9098,
+        "n": 133
+      },
+      "single-session-assistant": {
+        "accuracy": 1,
+        "n": 56
+      },
+      "single-session-preference": {
+        "accuracy": 0.9333,
+        "n": 30
+      },
+      "single-session-user": {
+        "accuracy": 0.9857,
+        "n": 70
+      },
+      "temporal-reasoning": {
+        "accuracy": 0.9023,
+        "n": 133
+      }
+    },
+    "secondary": {
+      "overall_accuracy": 0.9,
+      "valid_only_accuracy": 0.9,
+      "judged_coverage": 1.0,
+      "malformed": 0,
+      "abstention_accuracy": 0.8333,
+      "per_type": {
+        "knowledge-update": {
+          "accuracy": 0.8718,
+          "n": 78
+        },
+        "multi-session": {
+          "accuracy": 0.8722,
+          "n": 133
+        },
+        "single-session-assistant": {
+          "accuracy": 0.9821,
+          "n": 56
+        },
+        "single-session-preference": {
+          "accuracy": 0.8667,
+          "n": 30
+        },
+        "single-session-user": {
+          "accuracy": 0.9714,
+          "n": 70
+        },
+        "temporal-reasoning": {
+          "accuracy": 0.8797,
+          "n": 133
+        }
+      }
+    },
+    "agreement": {
+      "shared_n": 500,
+      "exact_agreement": 0.968,
+      "cohen_kappa": 0.797,
+      "both_yes": 449,
+      "primary_only_yes": 15,
+      "secondary_only_yes": 1,
+      "both_no": 35
+    }
+  },
+  "context": {
+    "prompt_chars_mean": 59357.614,
+    "prompt_chars_p95": 71846
+  },
+  "latency_ms": {
+    "search_p50": 643.6,
+    "search_p95": 794.3,
+    "answer_p50": 212677.7,
+    "answer_p95": 243642.5
+  }
+}

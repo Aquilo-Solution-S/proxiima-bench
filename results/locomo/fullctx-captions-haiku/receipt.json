@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-05T12:22:30+00:00",
+  "spec": {
+    "suite": "locomo",
+    "adapter": "full-context",
+    "data_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "k": 20,
+    "answer_model": "claude-haiku-5-5",
+    "judge_model": "codex:gpt-6.2-astra@low",
+    "second_judge_model": "claude-haiku-5-5",
+    "seed": 42,
+    "context": "full",
+    "captions": true,
+    "scored_categories": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "prompts_sha256": {
+      "judge": "62395dd312a631dfd9355026a0b69cc936018274c3198b6365b5c2a5c9bca9e0",
+      "memory_answer": "f3c786104816bba61d03b7f41c2be45009e6c8c296a04d9712ab1a59e4ae2399",
+      "full_context_system": "0c6b92630ba4c22fd29e718d095abb2d6ffba10c04d00962e94bca4a65b23249",
+      "full_context": "744495b77f2955d437017fd33a0b7156ef41426b7ae8277e5efb92382f234b78"
+    }
+  },
+  "retrieval": {},
+  "usage": {
+    "answer_usage": {
+      "claude-haiku-5-5": {
+        "calls": 1540,
+        "prompt_tokens": 62554075,
+        "completion_tokens": 42862,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    },
+    "judge_usage": {
+      "codex:gpt-6.2-astra@low": {
+        "calls": 1540,
+        "prompt_tokens": 34354662,
+        "completion_tokens": 15699
+      }
+    },
+    "judge_secondary_usage": {
+      "claude-haiku-5-5": {
+        "calls": 1540,
+        "prompt_tokens": 904757,
+        "completion_tokens": 108983,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0
+      }
+    }
+  }
+}

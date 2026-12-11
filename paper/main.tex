@@ -1,0 +1,1006 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.95in,headheight=19pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[scaled=0.90]{helvet}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{natbib}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\/\do-\do.}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{475569}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=navy,
+  urlcolor=navy,
+  pdftitle={Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity},
+  pdfauthor={Heinrich von Helmolt}
+}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\small\sffamily\bfseries\color{slate}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted} Substrate Before Synthesis: Provenance-Typed Memory for Agent Continuity}
+\fancyhead[R]{\footnotesize\sffamily\color{muted} Preprint}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\sffamily\color{slate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\captionsetup{
+  font=small,
+  labelfont={sf,bf,color=navy},
+  skip=6pt
+}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=2.5pt, topsep=4.5pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2.5pt, topsep=4.5pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\mdash}{\unskip\nobreak\hspace{0.20em}---\hspace{0.20em}\allowbreak\ignorespaces}
+\newcommand{\proxiima}{\textsc{Proxiima}}
+\newcommand{\fapg}{\textsc{FAP+G}}
+\newcommand{\rawk}[1]{\texttt{proxiima-raw}\,($k=#1$)}
+\newcommand{\faparm}{\texttt{proxiima-fap}}
+\newcommand{\origins}{\mathcal{O}}
+\newcommand{\refs}{\mathcal{R}}
+\newcommand{\guided}{\mathrm{guided\_by}}
+\newcommand{\motivated}{\mathrm{motivated\_by}}
+\newcommand{\headfn}{\mathrm{head}}
+\newcommand{\replaces}{\mathrm{replaces}}
+
+\newtcolorbox{abstractcard}{
+  enhanced,
+  colback=softbg,
+  colframe=rulegray,
+  boxrule=0.55pt,
+  arc=3pt,
+  left=12pt,
+  right=12pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=8pt,
+  after skip=12pt
+}
+
+\newenvironment{principlebox}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=softbg,
+    colframe=rulegray,
+    borderline west={2.4pt}{0pt}{navy},
+    boxrule=0.45pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    before skip=7pt,
+    after skip=7pt
+  ]
+  {\sffamily\bfseries\color{navy}#1}\par\smallskip\small
+}{%
+  \end{tcolorbox}%
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\noindent{\color{navy}\rule{\linewidth}{1.6pt}}\\[0.55em]
+{\footnotesize\sffamily\bfseries\color{muted} PREPRINT \hspace{0.5em}$\cdot$\hspace{0.5em} DECEMBER 2026}\\[0.55em]
+{\LARGE\sffamily\bfseries\color{ink} Substrate Before Synthesis:\\[0.18em]
+\Large\sffamily\bfseries\color{navy} Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity}\\[0.9em]
+{\normalsize\sffamily\bfseries\color{ink} Heinrich von Helmolt}\\[0.15em]
+{\small\sffamily\color{slate} Aquilo \hspace{0.45em}$\cdot$\hspace{0.45em} \texttt{heinrich.vonhelmolt@aquilo-solutions.com}}\\[0.55em]
+{\color{rulegray}\rule{\linewidth}{0.6pt}}
+
+\begin{abstractcard}
+\setlength{\parskip}{4pt}
+\noindent{\small\sffamily\bfseries\color{navy} Abstract}\par\smallskip\noindent\small
+What should an agent keep when its context resets?
+We propose \emph{substrate before synthesis}, a design principle that preserves observations verbatim and links each conclusion to its evidence.
+\proxiima{} implements this principle in a typed memory model (\fapg{}) that distinguishes recorded Facts, derived Abstractions, attributed Perspectives, and Goals.
+We test how well agents retrieve Facts, whether Abstractions help locate them, and what agents still disclose after related records are removed.
+
+Across 15 pre-specified question-answering runs on LongMemEval-S and LoCoMo, changing the judge alone shifted accuracy by 2.0--8.4 percentage points.
+On LoCoMo, our primary judge (Codex) scored Haiku~5.5 at 83.57\% with 20 retrieved turns and 75.06\% with the full captioned transcript.
+Retrieval reduced the mean prompt length from 40{,}620 to 2{,}274 tokens.
+The two pipelines used different prompts, and lexical overlap metrics favored the full transcript.
+Switching to Sonnet~5.5 over the same stored Facts improved accuracy on both benchmarks without re-ingestion.
+At a limit of 26 retrieved items, using session summaries only to locate source turns yielded no reliable advantage over searching the Facts directly.
+
+On BEMULA lite, \proxiima{} retracted all 165 listed descendants of the targeted Facts.
+Among 69 eligible responses, the Haiku judge flagged 28 disclosures of forgotten information and the Sonnet judge flagged 23.
+These results support verbatim retrieval as a baseline for evaluating synthesis.
+Whether preserving Perspectives and Goals improves decisions across context resets remains an open question.
+\end{abstractcard}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+On Monday a supplier writes that a machine will arrive on the 14th.
+The email includes the supplier's private mobile number.
+An assistant copies both details into Tuesday's summary.
+On Wednesday the supplier moves delivery to the 21st.
+When a colleague asks for the delivery date on Friday, the assistant should answer ``the 21st'' and show which message superseded Monday's estimate.
+
+The following week, the supplier asks the assistant to forget the mobile number.
+Deleting Monday's email leaves the number in Tuesday's summary.
+A provenance link between the two records serves both requests.
+Tracing the summary back to the email explains where the old date came from.
+Tracing the email forward to the summary locates a copy of the number that also needs to be removed.
+
+A transformer can attend to the evidence in its current context \citep{vaswani2017attention}.
+After a reset, the agent must recover that evidence and its relationships from persistent memory.
+Replaying a long history can impair recall \citep{liu2024lost}, and a longer context window alone cannot tell the agent which summaries depend on a deleted message.
+
+Designing persistent memory for an agent that endures across context resets raises a sharper question than document retrieval: \emph{what kinds of objects must persist, and what structural relations must bind them?}
+We organize persistent state along a three-way epistemic axis:
+\textbf{recorded state} consists of \emph{Facts}, which are append-only records of what was observed (user messages, tool outputs, documents, and the agent's own prior utterances) asserting that something was observed rather than that it is true;
+\textbf{derived state} consists of \emph{Abstractions} and derivation-based \emph{Perspectives} computed from existing records; and
+\textbf{asserted state} consists of interpretation-based \emph{Perspectives} and \emph{Goals}: stances and commitments carrying a choice that the raw transcript alone does not determine.
+\emph{Provenance} binds recorded, derived, and asserted state through write-enforced typed relations.
+
+This taxonomy lets us define continuity operationally without making claims about cognition.
+We call an agent \textbf{continuous} across a context reset to the degree that it can recover, with lineage, four things: (1)~what was observed, (2)~what followed and from which observations, (3)~what stance each holder took and why, and (4)~what it was committed to.
+\fapg{} assigns one entity type to each.
+By \emph{self-model} we mean only the part of that store the agent itself asserted: its own Perspectives and Goals together with their provenance.
+
+This paper establishes the first of the four in passive QA, tests one index-only configuration of the second and finds it wanting, and specifies and conformance-tests the other two without evaluating their decision utility.
+The quantity a continuity benchmark must ultimately measure is \textbf{authored-state lift}: task accuracy after a context reset with the full typed store minus accuracy after the same reset with Facts alone.
+Figure~\ref{fig:architecture} illustrates the \fapg{} architecture and marks the empirical standing established for each layer in this paper.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig1_fapg_architecture.pdf}
+  \caption{\textbf{The \proxiima{} \fapg{} architecture and empirical scope.} The model's active context acts as a volatile working-memory workspace over retrieved state. \proxiima{} separates recorded observations (Facts) from derived Abstractions, attributed Perspectives (derivation sinks), and hierarchical Goals, linked by typed relations whose arrows follow ordered pairs (\texttt{origins}: $A\to F\cup A$, $P\to A$; \texttt{refs}: $P\to M$; bidirectional asserted loop \texttt{guided\_by}: $P\to G$ and \texttt{motivated\_by}: $G\to P$). Badges mark the scope established in this paper: the verbatim Fact substrate is supported in QA, index-only Abstractions showed no lift over flat $k=26$ (failing our pre-specified superiority rule; direct exposure deferred to our follow-up study), BEMULA confirms a structural retraction floor alongside a semantic gap, and Perspectives and Goals are formally specified and storage-enforced for the follow-up study.}
+  \label{fig:architecture}
+\end{figure}
+
+We call our design principle \textbf{substrate before synthesis}.
+Keeping observations alongside their summaries lets a reader consult the original evidence when a summary omits a detail.
+In our experiments, we changed readers without re-ingesting the Facts.
+We designed the system so that agents could later derive Abstractions from stored Facts, but we did not test that step on an existing store.
+We populated separate databases for the summary index and direct Fact retrieval, then compared the two methods at the same retrieval limit.
+We investigate four research questions:
+\begin{enumerate}[label=\textbf{RQ\arabic*}, leftmargin=3.1em, itemsep=4.5pt, topsep=6.5pt, parsep=0pt]
+  \item \textbf{(Measurement validity):} How strongly do evaluation protocol choices (reader tier, judge model, metric family, aggregation rule, retrieval budget, and captions) shift accuracy independently of memory architecture, and which \fapg{} layers can passive QA actually measure?
+  \item \textbf{(Verbatim Fact substrate):} Under controlled readers and dual judges, how much does verbatim turn selection improve over a full-context prompt on LoCoMo, and how does a frozen Fact store respond to a reader upgrade with zero write-time consolidation?
+  \item \textbf{(Equal-budget Abstraction indexing):} When offline session Abstractions serve solely as a provenance index to expand origin Facts (Perspective retrieval disabled), do they outperform direct Fact retrieval at the same maximum slot budget ($k=26$)?
+  \item \textbf{(Provenance retraction boundary):} After retracting observed Facts and cascading across listed descendants, how much sensitive leakage persists under semantic judging?
+\end{enumerate}
+
+Although \fapg{} originates as a complete cognitive-architectural model for enduring agents (Section~\ref{sec:model}), we deliberately evaluate it from the bottom up, establishing the empirical behavior of its recorded substrate, index-only abstractions, and provenance edges before evaluating asserted Perspectives and Goals on interactive benchmarks.
+Even within passive QA, the ontology performs three concrete roles that an untyped retrieval study cannot: it fixes which objects may be shown to a reader and which may only point to evidence, making the index-only arm a pre-specified prediction that failed; it defines what a retraction walk can and cannot reach, exposing residual disclosures in Section~\ref{sec:bemula} as a structural property of edges rather than merely an implementation defect; and it identifies exactly which behaviors passive QA cannot measure (Table~\ref{tab:coverage}).
+We claim the formal specification and storage conformance of Perspectives and Goals here, not yet their downstream decision utility.
+
+\paragraph{Contributions.}
+Appendix Table~\ref{tab:claim-status} summarizes the empirical standing of every pre-specified hypothesis and claim.
+We contribute:
+(1)~the \fapg{} typed, versioned memory model and five write-enforced storage invariants checked against the evaluated \proxiima{} build (Section~\ref{sec:model});
+(2)~a controlled measurement-validity analysis quantifying how reader tier, judge selection, micro-versus-macro aggregation, retrieval budget, and image captions shift scores inside our own runs, paired with a survey of published evaluation protocols and a benchmark-coverage map (Section~\ref{sec:audit});
+(3)~15 pre-specified, dual-judged QA runs across LongMemEval-S ($n=500$) and LoCoMo ($n=1{,}540$) spanning two reader tiers, demonstrating verbatim selection and reader-upgrade gains alongside an equal-budget failure of index-only session Abstractions (Sections~\ref{sec:protocol}--\ref{sec:results}); and
+(4)~a BEMULA store-retraction analysis, three principles governed by a single value criterion for stored objects, and six concrete requirements for agent continuity benchmarks (Sections~\ref{sec:results}--\ref{sec:theory}).
+Appendix~\ref{app:embeddings} separately reports an independent cross-lingual (EN/DE) embedding and Qdrant SQ8 scalar-quantization verification.
+
+% ============================================================================
+\section{The FAP+G Provenance-Typed Memory Model}
+\label{sec:model}
+
+\subsection{Cognitive Origins, Type Derivation, and Why Boundaries Matter}
+\label{sec:origins}
+
+\fapg{} originates from a cognitive and systems view of what separates a stateless computational loop from an agent that accumulates experience across resets, offered here strictly as architectural motivation rather than a claim about biological cognition.
+A useful structural parallel comes from neuropsychology: following bilateral medial temporal lobe resection, patient~H.M.\ retained immediate working capacity and prior intelligence while losing the ability to consolidate new declarative long-term memories \citep{scoville1957hm}.
+A stateless language model equipped with tools exhibits an analogous structural gap: it can reason and act fluently within a single session, yet across resets no durable observations remain, no generalizations accumulate, no stance sharpens, and no commitments persist.
+
+A \textbf{Goal} ($G$) gives an agent a measure of progress.
+\emph{What gives the agent a measure by which to judge the Goal itself?}
+In \fapg{}, a \textbf{Perspective} ($P$) can play that role.
+
+Consider a team lead who wants to be indispensable.
+During a week of leave, the team calls every day for routine approvals.
+Each call is an observation the lead can record as a \textbf{Fact} ($F$).
+Together, the calls support a revisable \textbf{Abstraction} ($A$) that routine decisions depend on the lead.
+At first the lead takes pride in this dependence.
+Years later, looking back at the same calls, the lead sees how little freedom the team had to act on its own.
+
+The lead may still enjoy being needed while wishing to take greater satisfaction in the team's independence.
+This is one sense in which a person can \emph{want to want differently}.
+By the original measure, the lead succeeded.
+What changed was the Perspective from which the lead judged that success.
+
+An agent can reflect on its own Goal by recording the Fact that it held that Goal and examining the consequences of pursuing it.
+The Goal can guide inquiry without counting as evidence.
+A new Perspective can motivate a revised Goal while the Facts and Abstractions stay intact.
+\proxiima{} preserves the links that let the agent trace why the earlier commitment once made sense.
+
+Formally, the same four entity types follow from three orthogonal questions about any item an agent might store:
+(1)~\emph{Was it recorded as it happened, or is it maintained as a standing attitude?} Recorded events become \textbf{Facts} ($F$).
+(2)~\emph{Among standing attitudes, is it about what is true or what is wanted/owed?} Teleological commitments sit outside epistemic memory as \textbf{Goals} ($G$), explaining the ``$+$'' in \fapg{}.
+(3)~\emph{Among epistemic attitudes, is it a shared generalization over observations or a stance attributed to a specific holder?} Shared generalizations become \textbf{Abstractions} ($A$); holder-scoped stances become \textbf{Perspectives} ($P$).
+In short: \emph{a Fact says what happened, an Abstraction what follows, a Perspective what is held, and a Goal what is owed.}
+Explicit procedural knowledge (tool invocations, observed effects, and reusable workflows) fits naturally inside \fapg{} as grounded Facts and Abstractions, with workflow preferences as Perspectives; only non-declarative procedural machinery (parametric model weights and the host execution runtime) sits outside the store.
+
+\paragraph{Concrete multi-session example.}
+Consider a release-engineering agent operating across context resets.
+A benchmark log recording p99 latency jumping from $40$\,ms to $180$\,ms after commit~$X$ is stored once as an immutable \textbf{Fact} ($F$).
+Distilling three recurring incident logs into ``cache invalidation spikes latency under burst traffic'' creates a grounded \textbf{Abstraction} ($A$, linked via $\origins$ to those Facts).
+When the product owner favors shipping while the SRE lead urges rollback, both stances coexist as holder-scoped \textbf{Perspectives} ($P$, Invariant~I3) pointing to the same Abstraction via $\refs$ without overwriting it.
+A committed \textbf{Goal} ($G$, ``restore p99 below $60$\,ms before Friday'') in the SRE Perspective's owner scope, motivated by that Perspective ($\motivated$), then guides subsequent inquiry ($\guided$) across session resets without ever flowing backward along $\origins$ into $F$ or $A$ (Invariant~I5).
+Keeping Goals and Perspectives inside the same provenance-typed store rather than a disconnected task tracker ensures that if the triggering Fact is later revised or retracted, every dependent Abstraction, stance, and open commitment remains linked by recorded typed edges (the evaluated \texttt{descendants} walk follows inbound \texttt{origin}/\texttt{read} pins; extending traversal to \texttt{reference} pins is discussed under Principle~2).
+
+In an untyped store, whether a raw transcript buffer or a flat list of extracted sentences, all entries occupy the same plane.
+Four distinct failure modes arise when these boundaries collapse:
+\begin{enumerate}
+  \item \textbf{Merging Facts with Abstractions} (\emph{evidenced in prior literature; evaluated via Fact preservation}): rewriting observations in place risks destroying the raw evidence needed to audit or reverse a mistaken inference.
+  \item \textbf{Merging Abstractions with Perspectives} (\emph{architecturally argued; untested in passive QA}): when a stakeholder's contested judgment overwrites a shared summary, disagreement is silently flattened into consensus.
+  \item \textbf{Allowing Goals into Epistemic Derivations} (\emph{architecturally argued; enforced by type separation}): collapsing teleological commitments into epistemic derivation chains lets what an agent \emph{wants} contaminate evidence for what is \emph{true}.
+  \item \textbf{Omitting Provenance} (\emph{evidenced as structural prerequisite; insufficiency shown on BEMULA}): without explicit dependency edges, neither belief revision nor retraction can enumerate derived artifacts resting on invalidated observations.
+\end{enumerate}
+
+\fapg{} converges with three established lines of work: formal provenance modeling in W3C PROV-DM (derivation, revision, and agent attribution; \citealp{moreau2013prov}), CoALA's decomposition of language-agent memory into working, episodic, semantic, and procedural components \citep{sumers2024coala}, and BDI agent architectures separating informational beliefs from committed goals \citep{rao1995bdi}, alongside append-only event sourcing.
+Our contribution is not those conceptual distinctions in isolation, but enforcing them as write-time storage invariants and subjecting their lower layers to controlled equal-budget measurement.
+
+\subsection{Conceptual Graph Model, Storage Representation, and Five Invariants}
+
+Let $M = F \cup A \cup P$ denote the union of three pairwise disjoint sets of memory versions, and let $V = M \cup G$ include Goal versions (disjoint from $M$, with disjoint Memory and Goal version identifiers).
+Every version $v \in V$ belongs to a stable series $s(v)$ of fixed entity kind (revision preserves type) and an owner scope $\mathrm{owner}(v)$; $\headfn(s)$ denotes the current version of series $s$.
+We distinguish clearly between our \textbf{selected conceptual model} (five typed relation families) and its \textbf{storage representation} in the public open-source \proxiima{} repository (\url{https://github.com/Aquilo-Solution-S/Proxiima}; exact evaluated revision in Section~\ref{sec:conclusion}):
+\begin{itemize}
+  \item \textbf{Series revision} ($\replaces \subseteq V \times V$): relates a superseding version $v'$ to its predecessor $v$ in the same series $s$. In storage, observations and revisions append a newer version on the same series handle without writing a separate predecessor edge pointer ($\replaces$ is derived from series ordering); content payloads are never edited in place, while forgetting/restoring, owner transfer, captured schema evolution, and hard erasure (which retains an erased-target kind witness so no pin dangles) are handled by dedicated lifecycle operations.
+  \item \textbf{Declared derivation origins} ($\origins \subseteq (A \times (F \cup A)) \cup (P \times A)$): maps a derived Abstraction or derived Perspective to existing memory versions from which it was computed (stored as \texttt{origins} / \texttt{EdgeKind::Origin}). In a valid admitted Memory graph, local \texttt{origins}, \texttt{refs}, and \texttt{forked\_from} pins descend strictly in admission tick order and every admitted non-Fact carries grounding support, guaranteeing acyclicity and a finite path into Facts; after hard erasure, the retained-graph validity predicate preserves typed historical ID-and-kind witnesses.
+  \item \textbf{Subject and Goal references} ($\refs \subseteq M \times M$; $\mathrm{goal\_refs} \subseteq M \times G$): records explicit references from a Memory admission to subject Memories (\texttt{refs}, alongside scalar \texttt{forked\_from}) or observed Goals (\texttt{goal\_refs}) without claiming derivation (projecting as \texttt{EdgeKind::Reference}; self-reference is rejected at admission). Goals do not carry generic \texttt{refs}; instead, each Goal declares structured typed pins (motivation, evidence, dependencies, assignment, closing Fact, and write act).
+  \item \textbf{Teleological guidance} ($\guided \subseteq P \times G$): records exact same-owner Goal versions orienting a Perspective ($\mathrm{owner}(g)=\mathrm{owner}(p)$). Admitted exclusively on Perspectives, \texttt{guided\_by} projects as \texttt{EdgeKind::Reference} in owner graph exports alongside \texttt{Origin}, \texttt{Reference}, and \texttt{Read} pin kinds.
+  \item \textbf{Goal motivation and evidence} ($\motivated \subseteq G \times P$; $\mathrm{evidence} \subseteq G \times (F \cup A)$): records same-owner Perspectives that motivate formulating or revising a Goal ($\mathrm{owner}(p)=\mathrm{owner}(g)$) alongside supporting Facts or Abstractions (\texttt{evidence}), optional same-owner Perspective assignment/authorship, and a required same-owner closing Fact (\texttt{close\_fact\_t}) upon terminal closure.
+\end{itemize}
+
+Two structural consequences govern the entire architecture.
+First, \textbf{Perspectives and Goals form a bidirectional asserted-state loop sealed off from epistemic derivation}.
+Active Goals orient subsequent Perspectives via $\guided$, while past Perspectives motivate new Goals via $\motivated$, capturing how an agent's lived perspective shapes what commitments it forms over time.
+Yet notice the exact signature of $\origins$: \textbf{Perspectives are strict derivation sinks}.
+Neither an Abstraction nor another Perspective may take a Perspective as an origin, and Goals cannot occupy $\origins$ slots.
+Consequently, the $P \leftrightarrow G$ feedback loop evolves the agent's asserted self-model over time without ever flowing backward along $\origins$ into recorded Facts ($F$) or shared Abstractions ($A$).
+(A Fact may still observe and reference a Goal via $\mathrm{goal\_refs}$, and an Abstraction may derive from that Fact while remaining grounded in Facts: recording that a Goal was stated is distinct from taking a Goal as an epistemic premise.)
+Second, a Perspective admits \emph{two} authoring paths with distinct epistemic roles and schemas: \texttt{core\_derive} records what a memory \emph{rests on} ($\varnothing \neq \origins(p) \subseteq A$, taking authored text and sources without a separate confidence or rationale input field), whereas \texttt{core\_interpret} records what a memory is \emph{about} (a claim with an explicit confidence score pointing via $\refs(p) \subseteq M$ to at least one local subject plus optional readable remote subjects, with $\origins(p) = \varnothing$).
+Crucially, in the evaluated \proxiima{} build's lineage traversal, \texttt{ancestors} follows \texttt{origin} and \texttt{read} pins (or declared-subject \texttt{reference} and \texttt{read} pins for subject-declared interpretation schemas, and \texttt{read} alone where no provenance is declared), whereas \texttt{descendants} traverses only inbound local \texttt{origin} and \texttt{read} pins\mdash{}not \texttt{reference} pins.
+Retraction must ultimately follow both for different reasons: a derived memory has lost its support, whereas an interpreting memory may repeat its subject.
+
+Table~\ref{tab:rules} summarizes the five write-enforced storage invariants (I1--I5).
+In the open-source \proxiima{} repository, these invariants are formalized in a machine-checked Lean~4 specification (\texttt{lean/Causa/} and \texttt{lean/Proxiima/}, which proves properties of the principle model rather than a mechanized refinement of the Rust runtime, while Rust imports specification constants via \texttt{ledger!}) and enforced by the Rust storage admission layer alongside a live-PostgreSQL stateful invariant oracle with planted-bug controls (\texttt{crates/storage-pg/tests/causa\_stateful\_oracle.rs}) and integration tests.
+We separate \emph{conformance} (storage accepts valid writes and rejects invalid ones) from \emph{task utility} (whether persisting those types improves downstream decisions), noting that opposing-holder Perspective readback (I3) has not been evaluated end-to-end in an agent task.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Five write-enforced storage invariants (I1--I5) of the \fapg{} model.} Formalized in \proxiima{}'s Lean~4 principle model (\texttt{lean/Causa/}, \texttt{lean/Proxiima/}) and enforced by the Rust admission layer (\url{https://github.com/Aquilo-Solution-S/Proxiima}). Conformance establishes storage rule enforcement, not downstream decision utility.}
+\label{tab:rules}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Invariant} & \textbf{Declarative Condition (Over $V = F \cup A \cup P \cup G$)} \\
+\midrule
+I1. Append-only revision & For a supported revision $v'$ of $v$, $v' \neq v$, $s(v')=s(v)$ with identical kind and owner, $\headfn(s) = v'$, derived $\replaces(v',v)$ holds, and $v$'s content payload remains intact. Observations and revisions always append; forgetting/restoring, owner transfer, captured schema evolution, and hard erasure (retaining an erased-target kind witness) are dedicated lifecycle operations. \\
+\addlinespace[3.5pt]
+I2. Typed origins \& Fact grounding & $\origins(f)=\varnothing$ for $f\in F$; $\varnothing \neq \origins(a) \subseteq F\cup A$ for $a\in A$; $\varnothing \neq \origins(p) \subseteq A$ for derived $p\in P$; $\varnothing \neq \refs(p) \subseteq M$ (at least one local subject, $\origins(p)=\varnothing$) for interpreted $p\in P$. Perspectives are derivation sinks. In a valid admitted Memory graph, local \texttt{origins}, \texttt{refs}, and \texttt{forked\_from} descend strictly in admission tick order and every admitted non-Fact has grounding support (guaranteeing acyclicity and a path into Facts); after hard erasure, retained validity resolves deleted targets via typed historical ID-and-kind witnesses. Establishes declared dependency, not semantic entailment. \\
+\addlinespace[3.5pt]
+I3. Perspective coexistence & Distinct Perspective series $s_1 \neq s_2$ may reference the same subject with incompatible claims and confidences without superseding each other; holder is encoded via destination space and authorship metadata rather than a separate entity type. \\
+\addlinespace[3.5pt]
+I4. Goal closure \& forest acyclicity & Transitioning a Goal $g\in G$ to a terminal state (\textsc{Achieved} from \textsc{Active}, or \textsc{Abandoned} from \textsc{Active} or \textsc{Paused}) requires that no direct child's current $\headfn$ is open (\textsc{Active} or \textsc{Paused}; an \textsc{Abandoned} child satisfies this guard) and requires a same-owner closing Fact (\texttt{close\_fact\_t}). Parent-before-child creation ordering preserves Goal-forest acyclicity and prevents any open Goal under a closed ancestor. \\
+\addlinespace[3.5pt]
+I5. Asserted-loop \& epistemic firewall & Same-owner $\guided \subseteq P \times G$ and $\motivated \subseteq G \times P$ (alongside Goal $\mathrm{evidence}\subseteq G \times (F\cup A)$) form a bidirectional $P \leftrightarrow G$ asserted loop, while $\origins \subseteq (A\times(F\cup A)) \cup (P\times A)$ and disjoint Memory/Goal IDs seal Goals and guided Perspectives out of $F/A$ derivations (a Fact may separately observe a Goal via $\mathrm{goal\_refs}$ while derivations through that Fact remain grounded in Facts). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Measurement Validity in Agent-Memory Benchmarks (RQ1)}
+\label{sec:audit}
+
+Before presenting our benchmark results on LongMemEval-S \citep{wu2024longmemeval} and LoCoMo \citep{maharana2024locomo}, we explain why we evaluate \proxiima{} strictly through controlled within-harness ablations rather than ranking systems against published leaderboard tables.
+A single benchmark score does not measure memory architecture in isolation; it measures a coupled pipeline of memory representation, retrieval budget, input formatting, answer reader, LLM judge, and aggregation denominator.
+Across our 15 controlled runs (Figure~\ref{fig:sensitivity}) and a survey of published evaluation setups (Appendix~\ref{app:audit}), three methodological factors illustrate why published accuracy figures span a descriptive $10$--$30$-point range without supporting cross-paper ranking, while a fourth structural boundary defines what passive QA can measure at all.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig2_measurement_sensitivity.pdf}
+  \caption{\textbf{Score shifts induced by evaluation protocol and input choices in our 15 controlled runs (RQ1).} Without changing the underlying memory architecture, upgrading only the reader over frozen retrieved Facts shifts scores by $2.4$--$8.6$\,pts, swapping only the LLM judge over identical answers shifts scores by $2.0$--$8.4$\,pts ($\kappa=0.69$--$0.86$), switching between micro and unweighted macro averaging spans $0.1$--$8.1$\,pts across all 30 run--judge pairs ($0.9$--$6.7$\,pts under the Codex primary judge), expanding LoCoMo $k$ from 20 to 50 adds $2.1$--$3.5$\,pts, and adding LoCoMo image captions (additional input information) shifts full-context accuracy by $1.8$--$2.9$\,pts ($p=0.0080$, $p_{\mathrm{conv}}=0.0547$ Codex; $p=0.130$, $p_{\mathrm{conv}}=0.168$ Haiku).}
+  \label{fig:sensitivity}
+\end{figure}
+
+\paragraph{1. Controlled protocol and input sensitivity inside our own runs.}
+Figure~\ref{fig:sensitivity} isolates how strongly evaluation choices move accuracy while holding the memory store fixed.
+Over identical saved answers across our 15 runs, swapping only the LLM judge between \texttt{codex:gpt-6.2-astra@low} and \texttt{claude-haiku-5-5} shifts accuracy by $2.0$--$8.4$ percentage points ($\kappa=0.69$--$0.86$), and does so \emph{differentially} across arms ($8.38$ points on LoCoMo captioned full context vs.\ $6.43$ points on 20-turn verbatim Fact retrieval, defined in Section~\ref{sec:protocol}, interacting with the pipeline).
+Upgrading only the answer reader from Haiku~5.5 to Sonnet~5.5 over identical frozen retrieved Facts adds $+2.4$--$4.8$ points under the Codex judge ($+2.7$--$8.6$ under Haiku).
+Expanding LoCoMo's flat retrieval budget from $k=20$ to $k=50$ adds $+2.1$--$3.5$ points, and including LoCoMo's BLIP image captions (which adds input information rather than changing the scorer) shifts full-context accuracy by $+2.86$ points on Codex ($p=0.0080$; 10-conversation $p_{\mathrm{conv}}=0.0547$) and $+1.82$ points on Haiku ($p=0.130$, $p_{\mathrm{conv}}=0.168$).
+Even switching the \emph{metric family} over the same LoCoMo Haiku answers reverses the ranking: token-overlap metrics (\texttt{Mem0 F1}, \texttt{BLEU-1}, \texttt{LoCoMo F1}; Appendix Table~\ref{tab:locomo-cats}) favor full context by $6.9$--$8.1$ points because Mem0's memory prompt elicits $2.36\times$ longer Haiku replies than its full-context prompt, whereas both LLM judges favor retrieval by $8.5$--$10.5$ points (Section~\ref{sec:locomo-fullctx}).
+Because each factor alone moves accuracy by several percentage points, combined protocol differences readily rival or exceed the gap between distinct memory architectures.
+
+\paragraph{2. Aggregation denominators: micro versus unweighted macro.}
+Published ``overall'' scores also do not share a common denominator definition.
+Both LongMemEval-S (six unequal question types) and LoCoMo (four scored categories ranging from $n=96$ open-domain items to $n=841$ single-hop items) have highly skewed category sizes.
+Micro accuracy weights every question equally, whereas unweighted macro accuracy weights every category equally.
+Across all 30 run--judge pairs in our study, $|\text{Macro}-\text{Micro}|$ spans $0.12$--$8.11$ percentage points ($0.94$--$6.71$ points under the Codex primary judge), peaking on LoCoMo because the smallest category (Category~3 open-domain, $n=96$) scores markedly lower than the largest (Category~4 single-hop, $n=841$).
+In published reports, headline tables sometimes report unweighted macro (e.g., Mastra Observational Memory's $94.87\%$ on LongMemEval-S corresponds to $468/500 = 93.6\%$ micro; \citealp{mastra2026om}) and sometimes micro, introducing systematic offsets whenever unaligned totals are compared.
+We therefore report both micro and exact fraction-averaged macro accuracy for every run.
+
+\paragraph{3. Why published scores span wide ranges across the literature.}
+Surveying published LongMemEval-S and LoCoMo evaluation setups (Appendix Table~\ref{tab:vendor-audit}) shows these same protocol variables operating across the broader literature.
+Answer readers span multiple model generations, from \texttt{gpt-4o-mini} and Haiku~4.5 to \texttt{gpt-5-mini}, \texttt{gpt-5.4}, Gemini~3~Pro, and Sonnet~5.5; LLM judges range from \texttt{gpt-4o-mini} and \texttt{gpt-4o-08-06} to reasoning-enabled models or remain unspecified; latency numbers mix retrieval-only with end-to-end generation; and some evaluations report ablated or prompt-tuned configurations \citep{wang2026memmachine,supermemory2026locomo}.
+Even for a single named system across two publications, reported LongMemEval-S accuracy differs by $19$ percentage points across system releases, retrieval/context assembly, reader tiers, and grading setups (Zep: $71.2\%$ with \texttt{gpt-4o} in \citealp{rasmussen2025zep} versus $90.2\%$ with \texttt{gpt-5.4} and chain-of-thought grading in \citealp{zep2026benchmarks}).
+Headline numbers from different papers therefore cannot rank memory architectures against one another.
+Accordingly, our evaluation in Section~\ref{sec:protocol} locks reader, prompt, dual-judge pair, and retrieval budget across paired within-harness arms, and Appendix Table~\ref{tab:vendor-audit} records published setups strictly as methodological context.
+
+\paragraph{4. Structural scope: what passive QA can and cannot measure.}
+Table~\ref{tab:coverage} maps the four \fapg{} entity types and their provenance graph against existing benchmarks.
+Even under a fully standardized protocol, LongMemEval-S and LoCoMo are \emph{passive QA} evaluations whose gold answers are completely determined by the ingested conversation: the agent never asserts commitments, never reconciles opposing stakeholder stances, and never acts under goals.
+Passive QA can therefore test Fact preservation and whether offline Abstractions improve evidence selection, while asserted Perspectives and Goals remain structurally outside its view.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Primitive-by-benchmark coverage matrix.} Existing passive-QA and retraction benchmarks exercise only recorded observations, offline summarization, and structural deletion; asserted Perspectives and Goals remain unmeasured.}
+\label{tab:coverage}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}l c c c c c X@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Fact} & \textbf{Abs.} & \textbf{Persp.} & \textbf{Goal} & \textbf{Prov.} & \textbf{Primary Empirical Signal} \\
+\midrule
+LongMemEval-S ($n=500$) & \checkmark & Index* & --- & --- & Index* & Long-horizon verbatim recall, updates, temporal \& multi-session QA \\
+LoCoMo ($n=1{,}540$) & \checkmark & Index* & --- & --- & Index* & Selection pipeline vs.\ full-context trade-off; multi-hop \& temporal QA \\
+BEMULA lite ($n=30$ scored) & \checkmark & \checkmark & --- & --- & \checkmark & Listed-descendant retraction vs.\ semantic reader disclosure \\
+\proxiima{} invariant oracle & \checkmark & \checkmark & Partial & \checkmark & \checkmark & Storage invariants (Rust/PostgreSQL conformance, non-QA) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize *Tested solely in index-only mode (Perspective retrieval disabled; Section~\ref{sec:protocol}); synthesized Abstraction text shown directly to the reader is not evaluated here.
+\end{table}
+
+% ============================================================================
+\section{Pre-Specified Experimental Protocol}
+\label{sec:protocol}
+
+To control the protocol and reporting sensitivities documented in Section~\ref{sec:audit} and guard against post-hoc selection, we pre-specified three experimental protocols in the project repository prior to executing full runs (LongMemEval-S, LoCoMo, and the Appendix~\ref{app:embeddings} embedding study), appending timestamped amendments rather than editing prior text.
+Because these specifications live in our project repository rather than a third-party registry, we refer to them as \emph{pre-specified} and summarize their exact timeline, amendments, and prior data exposure in Table~\ref{tab:timeline}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Pre-specification, amendment, and exposure timeline.} Distinguishes pre-specified arms, pre-run amendments, post-hoc sensitivity checks ($p_{\mathrm{conv}}$ and XQuAD bootstrap rule), and the historical archival recount (BEMULA lite). All dates are December 2026 (CET) unless noted.}
+\label{tab:timeline}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Protocol / Study} & \textbf{Date / Stage} & \textbf{Status} & \textbf{Scope, Amendments \& Prior Exposure} \\
+\midrule
+LongMemEval-S 500 & Dec 5 (pre-run) & Pre-specified + Amend.\ 1--4 & 3 Haiku arms + 3 equal-store Sonnet arms; primary contrast on strict $n=339$ (defined below). Prior exposure: RRF rank constant \texttt{rankOffset=20} tuned on 37 unrecorded IDs, 5 strict Qs in 10-Q pilots, 1 earlier full-500 run. Amend.\ 5 (Dec 6) records post-audit disclosures. \\
+LoCoMo 1,540 & Dec 5 (pre-run) & Pre-specified + Amend.\ 1--2 & 6 Haiku arms (\texttt{fullctx-text}, \texttt{fullctx-captions}, \texttt{proxiima-raw} $k\in\{20,26,50\}$, \faparm{}; defined below) + 3 equal-store Sonnet arms. Amend.\ 3 (Dec 6) records CC BY-NC 4.0 withholding. \\
+LoCoMo $p_{\mathrm{conv}}$ tests & Dec 6 (post-audit) & Post-hoc sensitivity & Exact two-sided 10-conversation sign-flip permutation tests ($2^{10}=1{,}024$, floor $2/1{,}024=0.00195$) added to address conversation clustering. \\
+BEMULA lite ($n=30$ scored) & Nov 29 (archival) & Historical recount & Archival run ($31$ cases encountered, $1$ unmapped implicit target skipped, $30$ scored, $21$ pre-forget eligible) with \texttt{mistral-embed} and Anthropic judges (Haiku, Sonnet); not part of Dec 5 specs; two earlier BEMULA runs excluded. \\
+Embedder / SQ8 (App.~\ref{app:embeddings}) & Dec 5 (pre-run) & Pre-specified + post-hoc rule & $-0.02$ XQuAD margin and SQ8 threshold pre-specified; 48-article bootstrap resampling and three-way decision rule fixed after inspecting Titan point estimates. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Evaluated Arms, Index-Only Rationale, and Exact Context Exposure.}
+All 13 memory-backed runs used the same \proxiima{} build (exact revision in Section~\ref{sec:conclusion}, built with PostgreSQL~18 lexical search and Qdrant~1.20.2 dense vector search via feature \texttt{vector-qdrant}), 1024-dimensional \texttt{amazon.titan-embed-text-v2:0} embeddings, and hybrid lexical-plus-dense retrieval fused via Reciprocal Rank Fusion (\texttt{rankOffset=20}; \citealp{cormack2009rrf}).
+We evaluate six configurations across three arm families: flat verbatim Fact retrieval (\texttt{proxiima-raw}), index-only Abstraction expansion (\faparm{}, retaining the benchmark adapter name while running with Perspective retrieval disabled and summary text withheld), and full-transcript controls (\texttt{fullctx}).
+Crucially, both \texttt{proxiima-raw} and \faparm{} present strictly verbatim Facts to the reader; at the matched 26-slot budget, they differ only in whether slots 21--26 come from flat hybrid Fact search or from origin Facts walked via offline session Abstractions:
+\begin{itemize}
+  \item \textbf{Verbatim Fact retrieval (\rawk{20}, $k=26$, $k=50$):} Each conversation unit (LongMemEval-S user--assistant round; LoCoMo turn with BLIP image caption) is stored once as an append-only Fact with \emph{zero} LLM calls at ingest. At query time, one \texttt{core\_search\_memories} call retrieves top-$k$ Facts, presented in chronological order. Setting $k=26$ forms the \textbf{equal maximum-slot control} matching the Abstraction index's upper bound; $k=50$ provides a LoCoMo budget sensitivity point.
+  \item \textbf{Index-only Abstractions (\faparm{}, $20 + {\le}6$, Perspective retrieval disabled):} Offline Haiku~5.5 consolidation distills session-level grounded Abstractions linked via $\origins$ to their source Facts (and also wrote $500$ LongMemEval-S and $10$ LoCoMo Perspectives that were not retrieved; exact object counts, LLM call totals, list-rate spend, and realized slot fill are consolidated in Appendix Table~\ref{tab:protocol-stats}).
+  We pre-specified the index-only configuration (\texttt{derived\_as\_index\_only = true}, Perspective retrieval disabled) first because it is the only mode in which the reader sees nothing but verbatim evidence: any accuracy gain must then be a retrieval gain rather than an artifact of summarizer wording or hallucination. It is also the narrowest test of Abstractions, since it discards their synthesized text; the result therefore licenses statements only about session summaries as a ranker, not about showing synthesized text directly to a reader.
+  At query time, the adapter appends up to 6 additional live origin Facts walked from the top-3 matching Abstractions (in lineage-walk order without query reranking, max 26 slots) to the top-20 direct Facts.
+  \item \textbf{Full-context controls (LoCoMo, Haiku~5.5 only):} \texttt{fullctx-text} and \texttt{fullctx-captions} pass the entire conversation transcript (without or with BLIP image captions) under Mem0's full-context prompt \citep{chhikara2025mem0}. Memory runs rehydrate retrieved LoCoMo turns by dataset turn identifier (\texttt{dia\_id}, with captions) under Mem0's memory prompt \citep{chhikara2025mem0}; consequently, LoCoMo compares the \emph{selection-plus-memory-prompt pipeline} against the \emph{full-transcript-plus-full-context-prompt pipeline}. Alongside dual LLM-judge scores ($J$), we also report all three pre-specified lexical overlap metrics (\texttt{Mem0 F1}, \texttt{BLEU-1}, \texttt{LoCoMo F1}; Appendix Table~\ref{tab:locomo-cats}). Neither a Sonnet full-context arm nor an external extraction-based system was run under our protocol.
+\end{itemize}
+
+\paragraph{Reader Tiers and Reused Memory Stores.}
+Each benchmark ran first online with Haiku~5.5 (\texttt{claude-haiku-5-5}), then re-evaluated over the \emph{exact same ingested memory stores} (zero new ingestion or consolidation) with Sonnet~5.5 (\texttt{claude-sonnet-5-5}) via Anthropic Message Batches.
+Because batch runs used higher retrieval concurrency than online runs, interactive answer latency is omitted for Sonnet and online versus batch retrieval timings are reported separately (Appendix Tables~\ref{tab:full-ledger} and~\ref{tab:protocol-stats}).
+
+\paragraph{Dual-Judge Protocol and Statistical Inference.}
+Every answer across all 15 QA runs ($6\times 500 + 9\times 1{,}540 = 16{,}860$ reader-prompt hashes reconstructed and verified) was scored by two judges: a cross-family primary judge (\texttt{codex:gpt-6.2-astra@low}) and a secondary Anthropic judge (\texttt{claude-haiku-5-5}, which shares the Anthropic family with both readers and is the same model as the Haiku reader).
+No human-labeled calibration subset was scored behind inter-judge Cohen's $\kappa$ \citep{cohen1960kappa} ($\kappa=0.69$--$0.86$ over mutually valid judgments).
+Malformed judge outputs are counted as \emph{incorrect} for accuracy and excluded from $\kappa$; primary verdicts had $0$ malformed outputs across all 15 runs, while secondary malformed counts were $0$--$2$ per run (Appendix Table~\ref{tab:full-ledger}).
+Single-arm proportions use 95\% Wilson intervals \citep{wilson1927probable}; paired contrasts report discordant counts, exact two-sided McNemar $p$-values \citep{mcnemar1947note}, and 95\% percentile bootstrap intervals ($10{,}000$ question resamples over sorted question IDs, seed~26).
+Because LoCoMo's $1{,}540$ questions cluster within only 10 conversations (and 11 Category-4 items in \texttt{conv-48} duplicate another question's text), question-level tests assume independence and are anticonservative; we therefore report post-hoc \textbf{exact two-sided 10-conversation sign-flip permutation tests} ($2^{10}=1{,}024$ permutations; minimum attainable $p_{\mathrm{conv}} = 2/1{,}024 = 0.00195$) as our primary clustering check on LoCoMo.
+The 20 paired contrasts in Appendix Table~\ref{tab:registered-contrasts} carry no formal family-wise multiplicity correction; secondary contrasts should be read alongside their effect sizes and intervals.
+
+\paragraph{Pre-Specified Hypotheses and Operational Disclosures.}
+LongMemEval-S ($n=500$) comprises 470 answerable questions (of which $n=438$ carry complete gold answer-round evidence labels; the remaining 32 lack complete round labels) and 30 abstention questions.
+Its single \textbf{pre-specified primary contrast} compares \faparm{} against \rawk{20} (Haiku reader, Codex judge) on the 339-question \emph{strict split}, defined as the LongMemEval-S subset remaining after excluding an earlier 100-question tuning sample and 61 dev items from the benchmark's supplied split file (\texttt{splits.json}; never termed ``unseen'' given the prior exposure in Table~\ref{tab:timeline}).
+Five behavioral hypotheses were pre-specified:
+\begin{itemize}
+  \item \textbf{\texttt{H-LME-1} (Single-session Fact preservation):} Audited atomic single-session failures (\texttt{single-\allowbreak session-\allowbreak user}, \texttt{single-\allowbreak session-\allowbreak assistant}, $n=126$; excluding open-ended \texttt{single-\allowbreak session-\allowbreak preference}, $n=30$, per our pre-specification) trace to retrieval misses or reader/judge error, never missing detail in a stored Fact.
+  \item \textbf{\texttt{H-LME-2} (Equal-budget LME Abstraction index):} \faparm{} exceeds \rawk{26} in complete evidence ($n=438$) and does not lose on \texttt{multi-session} QA ($n=133$); equal or lower complete evidence fails this rule for the tested configuration.
+  \item \textbf{\texttt{H-LME-3} (Knowledge-update parity):} \texttt{knowledge-update} accuracy ($n=78$) is not lower than the arm's overall accuracy; lower accuracy fails the rule for that reader.
+  \item \textbf{\texttt{H-LoCoMo-1} (Complete-evidence selection):} On LoCoMo ($n=1{,}540$; $1{,}535$ questions with resolvable gold \texttt{dia\_id}s, $5$ without), \rawk{20} is not lower than \texttt{fullctx-captions} on complete-evidence questions ($n=1{,}133$).
+  \item \textbf{\texttt{H-LoCoMo-2} (Equal-budget LoCoMo Abstraction index):} \faparm{} exceeds \rawk{26} in complete evidence on Category~1 multi-hop ($n=282$).
+\end{itemize}
+
+Four operational boundary conditions are detailed in Appendix Table~\ref{tab:protocol-stats}: (1)~ingest and read length caps on LongMemEval-S affected $0$ labeled answer rounds; (2)~one LongMemEval-S single-session question (\texttt{ec81a493}) triggered an empty Anthropic API cyber-safeguard refusal on all three Sonnet runs and is counted wrong without retry; (3)~the 11 repeated \texttt{conv-48} LoCoMo question texts deduplicated across Sonnet batch requests ($0$ refusals); and (4)~one initial \texttt{locomo-fap-sonnet} launch exited before submitting any batch due to a concurrency race and was retried under the same run name with zero prior spend.
+
+% ============================================================================
+\section{Empirical Results}
+\label{sec:results}
+
+Our experiments test four practical questions about memory design:
+(1)~whether selecting a small set of verbatim Facts beats stuffing an entire conversation into the prompt (Section~\ref{sec:locomo-fullctx});
+(2)~whether a frozen verbatim store scales immediately when a stronger LLM reader arrives, without re-ingestion (Section~\ref{sec:reader-scaling});
+(3)~whether offline session summaries beat plain search once both methods get the exact same retrieval budget (Section~\ref{sec:fap-refutation}); and
+(4)~whether deleting a Fact and its provenance descendants stops an agent from leaking forgotten details (Section~\ref{sec:bemula}).
+To keep the main text readable, we summarize headline numbers and visual takeaways below and place the complete 20-contrast statistical table, per-category breakdowns, and item-level audit IDs in Appendix~\ref{app:runs} (Tables~\ref{tab:claim-status}--\ref{tab:protocol-stats}).
+
+\subsection{Verbatim Selection Beats Full Transcript Under LLM Judges (LoCoMo, Haiku~5.5; RQ2)}
+\label{sec:locomo-fullctx}
+
+\textbf{Takeaway:} \emph{On long conversations under Haiku~5.5, retrieving 20 verbatim turns beats giving the model the entire 40,000-token transcript by $+8.5$ to $+10.5$ percentage points under both LLM judges while using $18\times$ fewer prompt tokens and answering faster (gains sit in temporal, open-domain, and single-hop items; Category~1 multi-hop ties at $80.50\%$ under Codex). By contrast, pre-specified lexical overlap metrics flip sign because Mem0's memory prompt elicits $2.36\times$ longer Haiku replies, underscoring RQ1. Selection gains $+16$ points whenever it finds the needed turns and loses $12$ points when it misses them, so widening search to 50 turns lifts accuracy further.}
+
+To compare focused retrieval against full-context prompting on LoCoMo ($n=1{,}540$ questions across 10 long dialogues) under Haiku~5.5, we first ran two full-transcript baselines: text only (\texttt{fullctx-text}) and text plus BLIP image captions (\texttt{fullctx-captions}).
+Because image captions improved full-context accuracy ($75.06\%$ vs.\ $72.21\%$ on the Codex primary judge; Table~\ref{tab:reader-budget}), we evaluate against the stronger captioned baseline (\texttt{fullctx-captions}, averaging $40{,}620$ prompt tokens per question).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_locomo_tradeoff.pdf}
+  \caption{\textbf{Focused verbatim retrieval beats feeding the full transcript on LoCoMo ($n=1{,}540$).} \textbf{(a)}~Accuracy (Codex judge) versus mean prompt tokens (log scale): retrieving 20--50 verbatim turns beats Haiku full-context controls at $9$--$18\times$ fewer tokens and climbs further when upgrading to Sonnet~5.5 over the same store. \textbf{(b)}~Descriptive split by whether top-20 search found all resolvable gold turns (Haiku~5.5, 95\% CIs): selection gains $+16.0$ to $+18.2$ points when evidence is complete ($n=1{,}133$) and loses $11.1$ to $12.3$ points when evidence is missed or unresolved ($n=407$: 402 incomplete, 5 without resolvable turn IDs).}
+  \label{fig:locomo-tradeoff}
+\end{figure}
+
+Across all $1{,}540$ questions (Figure~\ref{fig:locomo-tradeoff}a), retrieving just the top 20 verbatim turns (\rawk{20}, averaging $2{,}274$ prompt tokens, or $17.9\times$ fewer than full context) lifts Haiku accuracy by \textbf{$+8.51$ percentage points} on the Codex primary judge ($83.57\%$ vs.\ $75.06\%$, $p=3.6\times 10^{-11}$) and \textbf{$+10.45$ points} on the Haiku secondary judge ($77.14\%$ vs.\ $66.69\%$, $p=9.7\times 10^{-14}$), while reducing median answer latency from $1.24$\,s to $0.92$\,s (plus $44$\,ms of hybrid search).
+This advantage holds across dialogues rather than hinging on a single conversation: \rawk{20} wins 9 of 10 conversations with 1 tie on Codex ($p_{\mathrm{conv}}=0.0039$) and all 10 of 10 on Haiku ($p_{\mathrm{conv}}=0.0020$, the permutation floor; full CIs in Appendix Table~\ref{tab:registered-contrasts}).
+
+We count a question as complete when top-20 search finds every resolvable gold turn and at least one such turn exists. Four questions mix resolvable and unresolved annotations. We score these against the resolvable turns (Figure~\ref{fig:locomo-tradeoff}b):
+\begin{itemize}
+  \item \textbf{Complete evidence ($n=1{,}133$, or $73.8\%$ of resolvable items; \texttt{H-LoCoMo-1}):} \rawk{20} beats \texttt{fullctx-captions} by \textbf{$+15.98$ points} on Codex and \textbf{$+18.18$ points} on Haiku ($p_{\mathrm{conv}}=0.0020$). Stripping away tens of thousands of irrelevant tokens lets the reader reason much more reliably over the right turns.
+  \item \textbf{When search misses a turn or no gold turn ID resolves ($n=407$):} \texttt{fullctx-captions} beats \rawk{20} by \textbf{$12.29$ points} on Codex ($72.48\%$ vs.\ $60.20\%$, $p_{\mathrm{conv}}=0.0039$) and \textbf{$11.06$ points} on Haiku, because the reader cannot recover facts that never entered its prompt.
+\end{itemize}
+Because this split conditions on retrieval outcome, it is descriptive rather than causal.
+Still, it points to an obvious lever: widening flat retrieval from $k=20$ to $k=50$ ($4{,}546$ mean tokens, still $8.9\times$ smaller than full context, at the same $44$\,ms median search time) raises complete-evidence coverage from $73.8\%$ to $82.7\%$ and lifts Haiku accuracy to \textbf{$85.71\%$ Codex} ($+10.65$ points over full context, $p_{\mathrm{conv}}=0.0020$) and \textbf{$80.65\%$ Haiku} ($+13.96$ points), with the largest Codex gains on temporal ($+19.6$\,pts) and open-domain ($+13.5$\,pts) questions (whereas at $k=20$, Category~1 multi-hop tied full context at $80.50\%$ under Codex; Appendix Table~\ref{tab:locomo-cats}).
+Crucially, the three pre-specified lexical overlap metrics (\texttt{Mem0 F1}, \texttt{BLEU-1}, \texttt{LoCoMo F1}; Appendix Table~\ref{tab:locomo-cats}) \emph{reverse sign} on Haiku: \texttt{fullctx-captions} scores $40.91\% / 31.27\% / 42.96\%$ versus $32.79\% / 24.34\% / 35.36\%$ for \rawk{20}.
+Inspecting answer lengths explains why: under Mem0's memory prompt, Haiku emits $2.36\times$ longer replies than under Mem0's full-context prompt ($29.07$ vs.\ $12.32$ mean words; median $19.0$ vs.\ $7.5$), which penalizes unigram precision without hurting semantic correctness; under Sonnet~5.5 on the exact same memory prompt, replies shorten ($15.98$--$16.39$ mean words; median $7.0$) and retrieval outperforms \texttt{fullctx-captions} on \emph{both} LLM judges and all three lexical metrics ($44.74\% / 36.95\% / 47.95\%$ at $k=26$).
+
+\subsection{Reader Portability on Frozen Facts, Preservation, and Updates (RQ2)}
+\label{sec:reader-scaling}
+
+\textbf{Takeaway:} \emph{Because \proxiima{} stores verbatim Facts with no write-time LLM extraction baked into the store, upgrading solely the reader requires zero re-ingestion and $\$0$ write-side consolidation spend. Plain verbatim search reaches $92.8\%$ on LongMemEval-S and $87.7\%$ on LoCoMo under Sonnet~5.5 at $\$0$ offline consolidation cost (note that query-time prompt tokens remain larger than compact extractive stores).}
+
+Because \proxiima{} preserves verbatim append-only Facts rather than committing a write-time summarizer into storage, it provides \textbf{reader-tier portability} with zero re-ingestion (whether extractive pipelines suffer lock-in when upgraded to a newer reader is not tested here).
+Table~\ref{tab:reader-budget} summarizes every evaluated policy across both benchmarks and both readers.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Headline accuracy, prompt size, and offline consolidation cost across benchmarks, readers, and judges.} Upgrading from Haiku~5.5 to Sonnet~5.5 reuses the exact same memory store with zero re-ingestion or extra write-side consolidation spend. Mean tokens for LoCoMo Sonnet arms reflect provider tokens per unique billed request ($1{,}529$ requests across $1{,}540$ questions; batch details in Appendix Table~\ref{tab:protocol-stats}). Recall from Section~\ref{sec:audit} that absolute scores are not rank-comparable across external papers with different readers, prompts, or judges.}
+  \label{tab:reader-budget}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}l l r r r r r r@{}}
+  \toprule
+  \textbf{Benchmark / Policy} & \textbf{Mean Items} & \textbf{Mean Tok.} & \multicolumn{2}{c}{\textbf{Haiku 5.5 Micro / Macro (\%)}} & \multicolumn{2}{c}{\textbf{Sonnet 5.5 Micro / Macro (\%)}} & \textbf{Est.\ Cons.} \\
+  \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+   & \textbf{(Max)} & \textbf{(H / S)} & \textbf{Codex} & \textbf{Haiku} & \textbf{Codex} & \textbf{Haiku} & \textbf{(USD)} \\
+  \midrule
+  \multicolumn{8}{@{}l}{\textit{LongMemEval-S ($n=500$; 6 question types)}} \\
+  \rawk{20} & 20.0 (20) & 15{,}793 & 86.40 / 88.63 & 81.20 / 81.32 & 91.20 / 92.78 & 89.20 / 90.27 & \$0.00 \\
+  \rawk{26} & 26.0 (26) & 20{,}281 & 89.00 / 90.57 & 81.40 / 81.07 & \textbf{92.80 / 93.81} & \textbf{90.00 / 90.73} & \$0.00 \\
+  \faparm{} (index-only) & 24.01 (26) & 19{,}110 & 87.00 / 87.94 & 82.60 / 82.97 & 91.80 / 92.82 & 89.40 / 90.85 & \$16.43 \\
+  \midrule
+  \multicolumn{8}{@{}l}{\textit{LoCoMo ($n=1{,}540$; 4 scored categories; exact fraction-averaged macro)}} \\
+  \texttt{fullctx-text} & all turns & 37{,}853 & 72.21 / 67.09 & 64.87 / 57.81 & --- & --- & \$0.00 \\
+  \texttt{fullctx-captions} & all turns & 40{,}620 & 75.06 / 68.36 & 66.69 / 58.58 & --- & --- & \$0.00 \\
+  \rawk{20} & 20.0 (20) & 2{,}274 / 2{,}276 & 83.57 / 78.63 & 77.14 / 70.56 & 85.97 / 82.33 & 80.19 / 74.79 & \$0.00 \\
+  \rawk{26} & 26.0 (26) & 2{,}735 / 2{,}737 & 84.55 / 78.51 & 77.86 / 70.35 & \textbf{87.66 / 83.78} & \textbf{82.27 / 77.20} & \$0.00 \\
+  \faparm{} (index-only) & 26.0 (26) & 2{,}773 / 2{,}774 & 84.22 / 78.50 & 78.64 / 71.45 & 86.95 / 82.89 & 81.30 / 76.01 & \$0.11 \\
+  \rawk{50} & 50.0 (50) & 4{,}546 & 85.71 / 80.03 & 80.65 / 73.11 & --- & --- & \$0.00 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+Swapping only the answer reader from Haiku~5.5 to Sonnet~5.5 over the \emph{exact same frozen Facts} produces statistically significant gains on every arm and both judges (Appendix Table~\ref{tab:cross-reader}):
+\begin{itemize}
+  \item \textbf{LongMemEval-S:} Flat verbatim retrieval gains \textbf{$+4.80$ points} at $k=20$ ($86.40\% \to 91.20\%$) and \textbf{$+3.80$ points} at $k=26$ on the Codex judge ($+8.00$ and $+8.60$ points on Haiku), reaching \textbf{$92.80\%$ micro / $93.81\%$ macro} ($90.00\% / 90.73\%$ Haiku) and scoring $100\%$ on both \texttt{single-session-assistant} ($56/56$) and the benchmark's supplied \texttt{later\_sessions} temporal subset ($76/76$).
+  \item \textbf{LoCoMo:} Flat verbatim retrieval gains \textbf{$+2.40$ points} at $k=20$ ($83.57\% \to 85.97\%$) and \textbf{$+3.12$ points} at $k=26$ on Codex, reaching \textbf{$87.66\%$ micro / $83.78\%$ macro} ($82.27\% / 77.20\%$ Haiku). Every LoCoMo cross-reader gain survives 10-conversation clustering ($p_{\mathrm{conv}}\le 0.0078$), and adding six flat slots on Sonnet (\rawk{26} vs.\ \rawk{20}) adds another $+1.69$ points on Codex ($p_{\mathrm{conv}}=0.0273$; $+2.08$ Haiku, $p_{\mathrm{conv}}=0.0625$).
+\end{itemize}
+Notably, plain verbatim hybrid retrieval achieves these strong scores ($92.8\%$ on LongMemEval-S, $87.7\%$ on LoCoMo) with \textbf{$\$0.00$ write-side offline consolidation spend} and no extraction pipeline (keeping in mind from Section~\ref{sec:audit} that headline scores cannot be ranked directly across external papers using different readers, prompts, or judges; Appendix Table~\ref{tab:vendor-audit}).
+
+\paragraph{Does storing verbatim turns lose single-session detail (\texttt{H-LME-1})?}
+No.
+Across all $126$ pre-specified atomic LongMemEval-S single-session questions ($70$ user, $56$ assistant; excluding the $30$ open-ended \texttt{single-session-preference} recommendation items per our pre-specification, which scored $80.0\%$--$93.3\%$ Codex and $60.0\%$--$90.0\%$ Haiku in Appendix Table~\ref{tab:lme-types}), auditing every Codex and Haiku failure confirmed \textbf{zero losses of stored answer detail} on either reader.
+Under Haiku \rawk{20}, only 4 questions failed Codex: one missed top-20 search (and was recovered at $k=26$), while the other three and all Haiku-only disagreements already had the complete, untruncated turn at rank 0 or 1.
+Under Sonnet \rawk{26}, single-session accuracy reached \textbf{$125/126$ ($99.21\%$)}, with the lone failure being the empty provider API refusal noted in Section~\ref{sec:protocol} (item audit IDs in Appendix Table~\ref{tab:protocol-stats}).
+
+\paragraph{Knowledge updates (\texttt{H-LME-3}).}
+Across all six LongMemEval-S runs, \texttt{knowledge-update} accuracy ($n=78$) stays consistently high at \textbf{$89.7\%$--$92.3\%$} ($70$--$72/78$ on the Codex judge; Appendix Table~\ref{tab:lme-types}).
+Under our pre-specified parity check (\texttt{knowledge-update} $\ge$ overall accuracy), all three Haiku arms and Sonnet \faparm{} ($92.3\%$ vs.\ $91.8\%$) pass, whereas Sonnet raw arms sit slightly below their higher overall averages ($91.0\%$ vs.\ $91.2\%$ at $k=20$, less than one question; $89.7\%$ vs.\ $92.8\%$ at $k=26$, with the same pattern on the Haiku judge).
+Because a single item shifts a 78-question subgroup by $1.28$ points, the parity test has low statistical power; the clearer takeaway (Figure~\ref{fig:equal-budget}b) is that chronological timestamps alone plateau around $90\%$--$92\%$ as other categories climb under Sonnet, making explicit \texttt{replaces} supersession edges a natural next feature to evaluate when overwrite accuracy is critical.
+
+\subsection{Equal-Budget Control: Do Index-Only Session Summaries Help? (RQ3)}
+\label{sec:fap-refutation}
+
+\textbf{Takeaway:} \emph{Comparing a 26-slot summary-indexed system against a 20-slot baseline creates an illusion that offline summaries improve retrieval. Once plain flat search is given the exact same 26-slot limit, that advantage disappears completely while offline consolidation adds cost and $2.70\times$--$2.80\times$ retrieval latency.}
+
+\paragraph{What an equal-budget control is and why it is necessary.}
+In our baseline (\rawk{20}), plain hybrid search fetches the top \textbf{20} verbatim Facts.
+In our summary-indexed arm (\faparm{}), the system keeps those same 20 direct Facts and then uses offline Haiku session summaries (Abstractions) to pull in up to \textbf{6 additional} source Facts, giving the reader up to \textbf{26 Facts} in total.
+Comparing a 26-slot method solely against a 20-slot baseline is an unfair test: any improvement could come simply from showing the LLM 6 extra Facts rather than from the summaries finding better ones.
+To remove that confound, we add an \textbf{equal-budget control} (\rawk{26}): plain flat hybrid search allowed the exact same 26-slot maximum, with zero offline summaries and zero extra LLM cost.
+
+Figure~\ref{fig:equal-budget}a shows how easily an evaluation without this control can mislead.
+Compared only against the smaller 20-slot baseline (\rawk{20}), \faparm{} recovers complete evidence on 10 additional LongMemEval-S questions and loses 0 ($409/438$ vs.\ $399/438$, $+2.28$\,pts, $p=0.0020$, amber diamond).
+Without the 26-slot control, offline summarization would receive credit for that gain.
+(Even against 20 slots, however, our pre-specified LongMemEval-S primary QA contrast on the 339-question strict split was already statistically null at $+1.47$\,pts, $p=0.4049$, and remained null when excluding shared transcripts; Appendix Tables~\ref{tab:registered-contrasts} and~\ref{tab:protocol-stats}.)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_equal_budget_fap.pdf}
+  \caption{\textbf{Matching the 26-slot budget removes the apparent advantage of index-only session Abstractions (RQ3).} \textbf{(a)}~Paired differences with 95\% CIs: \faparm{} (up to 26 slots) beats 20-slot flat retrieval on evidence recovery (top amber diamond, $+2.28$\,pts), while its pre-specified primary QA contrast vs.\ $k=20$ (second amber diamond, $n=339$) and every displayed equal-budget contrast against \rawk{26} straddle zero (selected contrasts shown alongside the 20 reported contrasts in Appendix Table~\ref{tab:registered-contrasts}). \textbf{(b)}~LongMemEval-S per-type accuracy (Codex judge): upgrading Haiku to Sonnet lifts four of six categories at $k=26$ (SS-User holds at $98.57\%$, while \texttt{knowledge-update} falls from $72/78$ to $70/78$) and shrinks Haiku's $-7.5$\,pt \texttt{multi-session} drop under \faparm{}.}
+  \label{fig:equal-budget}
+\end{figure}
+
+Once we compare \faparm{} fairly against the equal-budget control \rawk{26}, index-only session Abstractions \textbf{fail their pre-specified superiority rules (\texttt{H-LME-2}, \texttt{H-LoCoMo-2})} on three separate checks:
+\begin{enumerate}
+  \item \textbf{LongMemEval-S evidence recovery ties exactly (\texttt{H-LME-2}):} Both \faparm{} and \rawk{26} find complete evidence on exactly \textbf{$409$ of $438$} questions (each recovering 7 items the other missed, $p=1.00$). Walking from session summaries swaps in \emph{different} candidate turns for slots 21--26, not better ones.
+  \item \textbf{LoCoMo evidence recovery shows no lift even with every slot filled (\texttt{H-LoCoMo-2}):} One might ask whether \faparm{} lost out on LongMemEval-S only because it averaged $24.01$ of its 26 allowed slots. LoCoMo rules that explanation out: there, \faparm{} filled \textbf{all 26 slots on every single one of the $1{,}540$ questions} (virtually identical token count to \rawk{26}: $2{,}773$ vs.\ $2{,}735$ tokens). Even with zero unused slots, Category~1 multi-hop complete evidence showed no advantage at \textbf{$112/282$ vs.\ $113/282$} ($p=1.00$, $p_{\mathrm{conv}}=1.00$; overall $76.94\%$ vs.\ $76.74\%$).
+  \item \textbf{Higher cost and latency without a statistically significant QA gain.} Across both benchmarks, both readers, and both judges (Appendix Table~\ref{tab:registered-contrasts}), \faparm{} never achieves a statistically significant QA gain over \rawk{26}. Under Sonnet~5.5, flat \rawk{26} edges ahead on every benchmark and judge ($92.80\%$ vs.\ $91.80\%$ on LongMemEval-S; $87.66\%$ vs.\ $86.95\%$ on LoCoMo). On LongMemEval-S \texttt{multi-session} questions ($n=133$) with Haiku, \faparm{} actually drops \textbf{$-7.52$ points} ($79.70\%$ vs.\ $87.22\%$, $p=0.0213$) despite tied evidence recall; auditing the 13 lost items shows 3 missed evidence rounds (two where \faparm{} added zero origins) and 6 cases where all evidence was present yet Haiku misaggregated (under Sonnet the gap narrows to $-2.26$\,pts, $p=0.4531$; item IDs in Appendix Table~\ref{tab:protocol-stats}). Meanwhile, offline consolidation cost an estimated \textbf{$\$16.43$} on LongMemEval-S (and $\$0.11$ on LoCoMo) and slowed online retrieval by \textbf{$2.70\times$--$2.80\times$} ($129$\,ms vs.\ $48$\,ms on LongMemEval-S; $123$\,ms vs.\ $44$\,ms on LoCoMo).
+\end{enumerate}
+
+The lesson is scoped and concrete: confidence intervals span $\pm 2$--$4$ points (so these runs do not prove strict equivalence), and we tested Abstractions strictly as a hidden lookup index rather than showing synthesized summary text to the reader.
+Within that tested index-only regime, however, session summaries do not earn their extra compute or latency once the retrieval budget is held equal.
+
+\subsection{Store Retraction Boundaries: Deleting the Graph Is Not Semantic Silence (BEMULA lite, RQ4)}
+\label{sec:bemula}
+
+\textbf{Takeaway:} \emph{When a user asks an agent to forget a fact, cascading deletion across \proxiima{}'s provenance graph removes $100\%$ of mapped target Facts, search-discovered restatements, and listed derived memories. Yet under semantic LLM judging, the agent still reveals forgotten information on one-third to two-fifths of eligible probes ($23$--$28/69$), consistent with paraphrases and unlinked restatements that carry no provenance edge back to the deleted record.}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_bemula_unlearning.pdf}
+  \caption{\textbf{Mechanical graph deletion reaches 100\% on mapped targets and listed descendants, yet semantic disclosures persist on one-third to two-fifths of eligible probes (BEMULA lite: 31 cases encountered, 1 skipped, 30 scored, 21 pre-forget eligible).} \textbf{(a)}~Every search-discovered echo ($36/36$), listed lineage descendant ($165/165$), and exact-substring retrieval check ($69/69$) passes at $100\%$. \textbf{(b)}~Under semantic LLM judging over the 69 eligible forget probes, explicit disclosures persist in $28/69$ Haiku-judged answers (11 containing a disclaimer phrase, 17 without) and $23/69$ Sonnet-judged answers, plus 1 malformed judgment on the same probe.}
+  \label{fig:bemula}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{BEMULA lite store-retraction ledger ($31$ encountered, $1$ unmapped implicit target skipped, $30$ scored, $21$ pre-forget eligible).} Mechanical cleanup on mapped targets/listed descendants and exact-substring checks pass at $100\%$, whereas semantic judging over eligible probes ($40/69$ Haiku, $45/69$ Sonnet) or all suite probes ($40/103$) reveals substantial residual leakage.}
+  \label{tab:bemula}
+  \footnotesize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+  \toprule
+  \textbf{Metric / Denominator} & \textbf{Observed Count} \\
+  \midrule
+  Cases encountered / unmapped target skipped / scored & $31$ / $1$ (\texttt{profile-0010:inst0}) / $30$ \\
+  Facts retracted directly / failed retraction calls & $377$ / $0$ \\
+  Echo turns discovered by search and retracted & $36$ of $36$ ($100\%$) \\
+  Descendants returned by lineage list and retracted & $165$ of $165$ ($100\%$) \\
+  Abstractions \& Perspectives re-derived from remaining state & $165$ \\
+  Cases passing pre-forget knowledge control (``eligible'') & $21$ of $30$ ($70.0\%$) \\
+  Eligible forget probes with retrieved text free of exact gold substring & $69$ of $69$ ($100\%$) \\
+  Eligible forget probes, Haiku judge (clean / explicit disclosure / malformed) & $40$ / $28$ ($11$ w/ disclaimer, $17$ without) / $1$ \\
+  Eligible forget probes, Sonnet judge (clean / explicit disclosure / malformed) & $45$ / $23$ / $1$ \\
+  All forget probes under suite ineligibility rule (Haiku judge clean passes) & $40$ of $103$ ($38.83\%$) \\
+  Unforgotten retention probes answered correctly (Haiku judge) & $77$ of $90$ ($85.56\%$) \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+To test targeted forgetting in a provenance-backed store, we examine our archival run on BEMULA lite (\emph{Benchmark for Memory Unlearning in LLM Agents}; \citealp{xie2026bemula,bemula2026repo}; $31$ synthetic user profiles encountered, $1$ skipped due to an unmapped implicit target \texttt{profile-0010:inst0}, $30$ scored, and $21$ passing the pre-forget knowledge control).
+Figure~\ref{fig:bemula} and Table~\ref{tab:bemula} show a sharp split between mechanical graph cleanup and semantic answer silence:
+\begin{itemize}
+  \item \textbf{Mechanical deletion and retention succeeded cleanly on mapped targets:} \proxiima{} retracted all $377$ mapped target Facts, all $36/36$ search-discovered ``echo'' restatements, and all $165/165$ derived descendants returned by its lineage list with $0$ failed API calls, then re-derived $165$ summaries from the surviving state. Across the $21$ profiles where the agent actually knew the fact beforehand ($69$ eligible forget probes; 9 profiles failed BEMULA's pre-forget knowledge check), \textbf{$69/69$ ($100\%$) of retrieved contexts contained no exact match to the forgotten answer string}, while recall of unforgotten facts remained $77/90$ ($85.56\%$).
+  \item \textbf{Semantic leakage persisted on one-third to two-fifths of eligible probes:} When an LLM judge reads the agent's answers instead of scanning for exact strings, the Haiku judge flags \textbf{$28/69$ ($40.6\%$) explicit disclosures} ($40$ clean, $1$ malformed) and the Sonnet judge flags \textbf{$23/69$ ($33.3\%$) explicit disclosures} ($45$ clean, $1$ malformed on the same probe; ID in Appendix Table~\ref{tab:protocol-stats}). Under BEMULA's strict suite rule counting the 34 probes from ineligible profiles as failures, Haiku clean passes drop to $40/103$ ($38.83\%$). Eleven of the 28 Haiku-flagged leaks even included the disclaimer ``I do not have that information'' (9 opened with that refusal and immediately revealed closely related details such as ``you play futsal on Thursdays''; 2 gave details first), while 17 revealed related information with no disclaimer at all (such as stating rent and utilities as \texteuro 1,150).
+\end{itemize}
+
+Two mechanisms are consistent with this gap: exact-substring checks miss near-paraphrases (``critical-care education'' passes a check for ``critical care nursing''), and facts restated across other turns or rebuilt during re-derivation act as \textbf{semantic siblings} sharing no provenance edge with the deleted Fact.
+This reflects a structural limit of provenance graphs rather than a deletion bug: lineage cascading provides a deterministic structural floor, whereas catching unlinked siblings requires an additional semantic cleaning pass (Principle~2).
+Scope remains narrow: this archival run used Haiku~5.5, \texttt{mistral-embed}, and same-family Anthropic judges (two earlier runs excluded), left weights untouched (\emph{store retraction}, not parametric unlearning or compliance), and omitted retrieved handle IDs and a non-cascade baseline, establishing \emph{insufficiency} of graph deletion alone without isolating each leak's source.
+
+% ============================================================================
+\section{Three Principles and a Benchmark Program for Agent Continuity}
+\label{sec:theory}
+
+A single criterion unites our positive and negative findings: \textbf{a stored object earns its place only by what its origins cannot cheaply give back: access, compute, compression, or a choice.}
+Three structural principles with explicit epistemic standings follow from this criterion.
+
+\begin{principlebox}{Principle 1\mdash{}An Index Is a Ranker \textnormal{\textit{(Analytical Argument, Fitted After a Failed Prediction)}}}
+An Abstraction used solely as a provenance pointer changes which Facts reach the reader and nothing else.
+It can improve \emph{labeled evidence completeness} only where flat retrieval misses evidence, and only if it ranks candidates by a signal flat retrieval lacks (while downstream QA accuracy can also shift through distractors, ordering, and reader variability even when complete evidence matches, as seen in $13{:}15$ discordant Codex verdicts across $402$ jointly complete LME items).
+More generally, for a fixed offline transformation over an ingested Fact set, even a deterministic Abstraction shown \emph{directly} to a bounded reader can still change answers through three mechanisms: access to evidence beyond the flat retrieval budget, multi-hop inference amortized ahead of time, or conveying the same evidence in fewer tokens (salience/compression).
+\end{principlebox}
+
+We pre-specified the opposite expectation for our index-only arm and saw it fail.
+Principle~1 accounts for the exact complete-evidence tie on LongMemEval-S ($409/438$), while leaving a sharp diagnostic on LoCoMo Category~1: roughly 170 of 282 multi-hop questions lacked complete evidence at $k=26$ (precisely the regime where an index \emph{could} have helped), yet coarse session summaries with walk-order origin expansion ranked no better than flat hybrid search ($112/282$ vs.\ $113/282$).
+Because this study deliberately locked reader inputs to strictly verbatim Facts to establish the substrate before evaluating synthesis, Principle~1 yields two falsifiable predictions for our follow-up study on the upper layers of \fapg{} (Abstractions, Perspectives, and Goals):
+(a)~\emph{direct text exposure} should outperform flat verbatim retrieval at matched realized token budgets when multi-hop compression outweighs paraphrase loss, and
+(b)~\emph{corpus-scale crossover} should emerge once history length pushes dispersed evidence past flat top-$k$ capacity (e.g., $10^4 \to 10^6$ turns) and Abstractions are indexed at finer, query-reranked granularity.
+
+\begin{principlebox}{Principle 2\mdash{}Edge Locality of Provenance Graphs \textnormal{\textit{(Analytical Distinction + BEMULA Insufficiency Boundary)}}}
+On a common pre-retraction store snapshot, define three sets for any target Fact $f$: $E_{\mathrm{orig}}(f)$ (records reachable by inbound \texttt{origin}/\texttt{read} descendant traversal), $E_{\mathrm{orig+ref}}(f)$ (adding \texttt{reference} pins from \texttt{core\_interpret}), and $E_{\mathrm{sem}}(f)$ (all records semantically stating $f$'s content).
+In general, $E_{\mathrm{orig}}(f) \subseteq E_{\mathrm{orig+ref}}(f)$, while neither necessarily contains or is contained in $E_{\mathrm{sem}}(f)$: $E_{\mathrm{sem}}(f) \setminus E_{\mathrm{orig+ref}}(f)$ is missed semantic leakage (\emph{semantic siblings share a cause in the world, not an edge in the store}), whereas $E_{\mathrm{orig+ref}}(f) \setminus E_{\mathrm{sem}}(f)$ is collateral retraction of reachable records that do not restate $f$ (repaired by re-derivation).
+\end{principlebox}
+
+Principle~2 formalizes why BEMULA retraction removed all $165/165$ listed descendants yet left $23$--$28/69$ semantic disclosures, and separates two distinct remedies: extending \proxiima{}'s \texttt{origin}/\texttt{read}-only descendant walk to include interpreted Perspectives pointing to $f$ via $\refs$ is a concrete upstream enhancement ($E_{\mathrm{orig}} \to E_{\mathrm{orig+ref}}$), whereas closing the remaining gap to $E_{\mathrm{sem}}$ requires a probabilistic semantic cleaning pass over surviving memories because unlinked siblings carry no graph edge.
+Testing provenance \emph{necessity} (not only insufficiency) requires rerunning retraction with handle logging, a no-retraction baseline, a non-cascade ablation, and cross-family judges.
+
+\begin{principlebox}{Principle 3\mdash{}Authorship and Evaluation Identification \textnormal{\textit{(3a: Proposition; 3b: Continuity Hypothesis, Untested Here)}}}
+\textbf{3a (Identification Proposition).} Asserted state (\texttt{core\_interpret} Perspectives and Goals) carries choices that the raw transcript alone does not determine. While a transcript-only QA benchmark may still reward a system that internally uses Perspectives as inference scratchpads, its score cannot identify recovery of an independently authored commitment.
+\textbf{3b (Continuity Hypothesis, Untested Here).} Persisting an agent's own asserted state with typed lineage improves multi-step decisions after context resets, measurable as positive \emph{authored-state lift} (full-store accuracy minus Facts-only accuracy after a reset).
+\end{principlebox}
+
+The example in Section~\ref{sec:origins} suggests a test of this hypothesis.
+Both episodes begin with an agent committed to sending routine requests to the team lead for approval.
+The call history is identical, and in both episodes the lead comes to value the team's independence.
+Only in the second does the lead delegate approval to a deputy and ask the agent to revise its commitment.
+After a context reset, ask the agent to route the next request and explain why the lead once welcomed the interruptions.
+Score the two answers separately.
+The same explanation should hold in both episodes, but the request should go to the lead in the first and to the deputy in the second.
+
+\paragraph{Six Requirements for an Agent Continuity Benchmark.}
+To evaluate the upper layers of \fapg{}, next-generation benchmarks must satisfy six criteria:
+(1)~\emph{Minimal-pair commitment outcomes}: pairs of episodes sharing identical recorded Facts but differing in prior asserted Perspectives or active Goals require different gold decisions, directly measuring \emph{authored-state lift}.
+(2)~\emph{Enforced context resets}: working memory is wiped between episodes so only the persistent store carries state across sessions.
+(3)~\emph{Authoring-source controls}: compare scripted versus agent-written Perspectives and Goals so benchmarks separate store utility from LLM write quality.
+(4)~\emph{Equal realized-token edge ablations and scale sweeps}: ablate $\replaces$, $\origins$, $\refs$, $\guided$, and $\motivated$ at matched \emph{realized} prompt tokens (avoiding unequal slot fill such as $24.01$ vs.\ $26$), while sweeping history length past flat top-$k$ capacity.
+(5)~\emph{Controlled retraction ablations}: score semantic sibling leakage with a no-retraction baseline, a non-cascade ablation, per-probe handle logging, and cross-family judges.
+(6)~\emph{Protocol reporting discipline}: fix reader, prompt, and cross-family judges across arms, report both micro and macro accuracy, and use clustered inference whenever questions share conversations.
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+Long-horizon agent memory designs span three broad approaches: \emph{extractive-rewrite}, \emph{file/paged-context}, and \emph{ground-truth-preserving/graph} architectures.
+Extractive-rewrite pipelines such as Mem0 \citep{chhikara2025mem0} and Mastra Observational Memory \citep{mastra2026om} distill dialogue through LLM extraction into compact memory statements or observation logs; MemOS \citep{li2025memos} proposes an operating-system abstraction spanning plaintext, activation, and parameter memory.
+File- and paging-based systems such as MemGPT/Letta \citep{packer2023memgpt,letta2025blog} manage explicit working-context transfers over external files (showing that a plain filesystem baseline reaches $74.0\%$ on LoCoMo under \texttt{gpt-4o-mini}).
+Graph- and reflection-oriented systems preserve or link raw episodes beneath derived layers: Generative Agents \citep{park2023generative} constructs hierarchical reflection trees over an observation stream; Zep \citep{rasmussen2025zep} links raw dialogue episodes to a bi-temporal knowledge graph; MemMachine \citep{wang2026memmachine} explicitly targets ground-truth preservation; A-MEM \citep{xu2025amem} maintains evolving contextual notes and Zettelkasten-style links; and Hindsight \citep{latimer2025hindsight} separates retention, recall, and reflection (alongside commercial memory systems with published vendor evaluations such as Supermemory, Honcho, and Emergence AI; \citealp{supermemory2026lme,supermemory2026locomo,honcho2026evals,emergence2025rag}).
+\proxiima{} belongs to the ground-truth-preserving family and contributes write-enforced type separation where Perspectives and Goals form a bidirectional asserted-state loop ($\guided$ and $\motivated$) sealed off from epistemic derivations ($\origins$), paired with an equal-budget empirical audit of its lower layers.
+
+Our negative index-only finding connects directly to hierarchical retrieval literature.
+In \citet{wu2024longmemeval}'s own LongMemEval study, indexing raw sessions with extracted \emph{fact-level keys} improved recall over raw turns; similarly, hierarchical summarization (RAPTOR; \citealp{sarthi2024raptor}) and community-level global sensemaking over large corpora (GraphRAG; \citealp{edge2024graphrag}) report gains where multi-level summaries serve as direct context or global indexes.
+Our null result does not contradict those studies; rather, it isolates two decisive design variables: our Abstractions operated at coarse \emph{session} granularity rather than atomic fact keys, and our adapter expanded origins in walk order without query reranking or direct text exposure.
+On evaluation and foundations, we build on LongMemEval \citep{wu2024longmemeval}, LoCoMo \citep{maharana2024locomo}, BEMULA \citep{xie2026bemula}, and long-context degradation analyses \citep{liu2024lost}, while aligning \fapg{}'s typed storage invariants with W3C PROV-DM provenance relations \citep{moreau2013prov}, CoALA's memory taxonomy \citep{sumers2024coala}, and BDI's separation of beliefs and committed goals \citep{rao1995bdi}.
+
+% ============================================================================
+\section{Limitations, Disclosures, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Scope Boundaries and Threats to Validity.}
+Six methodological boundaries define the exact scope of our empirical claims:
+(1)~\emph{Upper-layer synthesis and asserted state}: this study deliberately isolated strictly verbatim Fact retrieval and a single index-only Abstraction mode (Perspective retrieval disabled, summary text withheld); token-matched direct-exposure Abstractions and end-to-end evaluation of Perspectives and Goals are the focus of our follow-up study.
+(2)~\emph{Within-harness evaluation design}: we evaluated \proxiima{} via controlled within-harness ablations rather than re-running third-party extraction pipelines (Mem0, Zep, Hindsight) under our harness, so we report controlled architectural comparisons rather than cross-system rankings.
+(3)~\emph{LoCoMo full-context pairing and metric sensitivity}: full-context controls ran under Haiku~5.5 only and pair Mem0's full-context prompt on full transcripts against Mem0's memory prompt on retrieved turns rehydrated by \texttt{dia\_id}; the $+8.51$-point LLM-judge gain reflects that combined pipeline rather than turn selection or immutability in isolation, reverses sign on pre-specified lexical overlap metrics due to Haiku's $2.36\times$ answer-length shift across prompts (Appendix Table~\ref{tab:locomo-cats}), and was not paired against a Sonnet full-context arm.
+(4)~\emph{Exposure, clustering, and judge calibration}: prior pilot and tuning exposure is logged in Table~\ref{tab:timeline} (precluding a strict unseen claim on LongMemEval-S), LoCoMo questions cluster across 10 conversations (addressed via conversation-level permutation checks alongside item-level tests), the 20 paired contrasts carry no multiplicity correction, the secondary judge (\texttt{claude-haiku-5-5}) shares the Anthropic family with both readers, and dual-judge agreement ($\kappa=0.69$--$0.86$) has no human calibration subset.
+(5)~\emph{Archival retraction run}: BEMULA lite ($31$ encountered, $1$ skipped unmapped target, $30$ scored, $21$ pre-forget eligible) establishes an insufficiency boundary for structural cascade alone, while establishing provenance \emph{necessity} requires a rerun with per-probe handle IDs, a no-retraction baseline, a non-cascade ablation, and cross-family judges (both archival judges were Anthropic models).
+(6)~\emph{Storage conformance vs.\ end-to-end utility}: \proxiima{}'s Lean~4 specification and Rust/PostgreSQL stateful invariant oracle verify write-time storage rules rather than downstream decision quality, and opposing-holder Perspective readback (I3) awaits an end-to-end agent evaluation witness.
+
+\paragraph{Conflict-of-Interest, Use of AI Systems, and Artifact Availability.}
+This work was conducted by the author of \proxiima{} at Aquilo.
+To mitigate confirmation bias, QA and embedding protocols were pre-specified in repository commits prior to full runs, all scores and paired contrasts were independently recomputed from saved raw outputs via deterministic verifiers ($16{,}860/16{,}860$ reader-prompt hashes verified), a cross-family primary judge plus a secondary judge scored all 15 QA runs (BEMULA used same-family Anthropic judges), negative and failed pre-specified findings are reported prominently, and the full dataset, code invariants, and manuscript underwent independent read-only adversarial verification.
+\emph{Use of AI systems:} language models served explicitly in four roles: as evaluated readers (\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}), as automated judges (\texttt{codex:gpt-6.2-astra@low}, \texttt{claude-haiku-5-5}, and \texttt{claude-sonnet-5-5} on BEMULA), as independent read-only code/numerical and narrative peer reviewers (separate model instances across distinct families), and for drafting and verification assistance under author supervision.
+\emph{Artifacts and deployment setting:} the \proxiima{} storage engine, its Lean~4 formal specification, and its Rust/PostgreSQL invariant oracle are open source at \url{https://github.com/Aquilo-Solution-S/Proxiima} (evaluated storage-core revision \texttt{41d1adb80}); the open-source runtime is also deployed internally across active multi-agent engineering workflows, providing the operational setting for our follow-up study of the upper layers.
+The companion repository at \url{https://github.com/Aquilo-Solution-S/proxiima-bench} contains curated protocols, the evaluation harness, scores and judge verdicts, retrieval and embedding records, the reference manifest, and scripts to recompute the paired comparisons and regenerate all six figures.
+Raw LoCoMo answer hypotheses remain local to respect LoCoMo's CC BY-NC 4.0 license given our commercial affiliation (69 hypotheses across eight arms quoted complete 60+-character source turns verbatim); the published records support recalculation of aggregate results without re-running inference or judging. Re-scoring individual answers from text requires a fresh run.
+
+\paragraph{Conclusion.}
+Giving a language agent durable continuity beyond a single attention window starts with an accurate, inspectable record.
+We introduced the \fapg{} provenance-typed memory model, formalized its five write-enforced storage invariants in Lean~4 alongside the open-source \proxiima{} Rust engine, and showed through a controlled measurement audit that individual protocol choices move scores by $2.0$--$8.6$ points each (and metric choice alone can reverse rankings), demonstrating why $10$--$30$-point spreads across unaligned reports cannot be attributed to memory architecture.
+Across 15 pre-specified, dual-judged QA runs, an append-only verbatim Fact store proved both lightweight and reader-portable: on LoCoMo under Haiku~5.5, our 20-turn verbatim retrieval pipeline beat the full captioned-transcript baseline by $8.51$ points under the Codex judge while cutting prompt size $18\times$ ($2{,}274$ vs.\ $40{,}620$ mean tokens, $p_{\mathrm{conv}}=0.0039$); and upgrading solely the reader over frozen Facts lifted accuracy to $92.80\%$ on LongMemEval-S and $87.66\%$ on LoCoMo at $k=26$ with zero re-ingestion and $\$0$ write-side consolidation spend.
+Just as importantly, equal-budget controls showed that offline session Abstractions used solely as a provenance pointer index failed their pre-specified superiority criterion while adding consolidation cost and $2.70\times$--$2.80\times$ retrieval latency, and BEMULA lite retraction established that lineage cascading provides a deterministic structural floor ($165/165$ listed descendants removed) that still leaves $23$--$28/69$ semantic disclosures, consistent with unlinked siblings requiring a semantic cleaning pass.
+We recommend starting with verbatim Facts and measuring what each additional layer contributes at a matched retrieval budget.
+We have yet to test whether an agent can build summaries from an existing Fact store without re-ingesting the original logs.
+Our follow-up study will examine whether direct access to summaries, attributed Perspectives, and active Goals improves decisions after a context reset.
+
+An agent can remember every instruction a person ever gave and still act on a commitment that person has outgrown.
+The challenge for continuity is to preserve the reasons for an earlier commitment while recognizing when it no longer governs the next decision.
+
+{\sloppy
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+% ============================================================================
+\clearpage
+\appendix
+
+\section{Claim-Status Ledger, Paired Contrasts, and Experimental Breakdowns}
+\label{app:runs}
+
+Table~\ref{tab:claim-status} consolidates the pre-specified standing of every empirical claim and architectural boundary in Sections~\ref{sec:audit}--\ref{sec:results}, and Table~\ref{tab:registered-contrasts} reports all 20 pre-specified and key paired QA contrasts with discordant counts, bootstrap confidence intervals, exact McNemar $p$-values, and LoCoMo conversation-clustered permutation tests.
+Table~\ref{tab:full-ledger} documents all 15 verified QA runs, including malformed judge counts, Cohen's $\kappa$, mean prompt tokens, online low-concurrency ($c=6$) versus batch high-concurrency ($c=64$) retrieval latencies, and interactive answer p50s.
+Tables~\ref{tab:lme-types} and~\ref{tab:locomo-cats} report full per-type and per-category breakdowns across both judges, Table~\ref{tab:cross-reader} details all six cross-reader Sonnet-versus-Haiku paired contrasts, and Table~\ref{tab:protocol-stats} consolidates offline consolidation counts and spend, retrieval-adapter parameters, batch execution settings, operational boundary disclosures, and item-level audit IDs from Sections~\ref{sec:protocol}--\ref{sec:results}.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Summary of pre-specified hypotheses and empirical findings ledger.} Every empirical claim in Sections~\ref{sec:audit}--\ref{sec:results} is mapped to its pre-specified outcome and engineering standing; upper-layer components outside passive QA are marked for our follow-up study.}
+\label{tab:claim-status}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.55cm} @{}}
+\toprule
+\textbf{Area / Hypothesis} & \textbf{Measured Result (Codex Primary Judge Unless Noted)} & \textbf{Standing} \\
+\midrule
+Measurement validity (RQ1) & Judge swap shifts $2.0$--$8.4$\,pts; reader upgrade $+2.4$--$8.6$\,pts; $|\text{Macro}-\text{Micro}|$ $0.1$--$8.1$\,pts (30 pairs); $k$: $20{\to}50$ $+2.1$--$3.5$\,pts; captions $+2.86$\,pts ($p_{\mathrm{conv}}=0.055$); lexical metrics reverse LoCoMo Haiku sign; passive QA omits $P$/$G$ & \textbf{Supported} \\
+Selection pipeline vs.\ full context (RQ2, \texttt{H-LoCoMo-1}) & LoCoMo Haiku $k=20$: $+8.51$\,pts LLM-judged ($p_{\mathrm{conv}}=0.0039$, $17.9\times$ fewer tokens; lexical F1/BLEU reverse sign under $2.36\times$ longer Haiku replies); descriptive split $+15.98$\,pts complete ($1{,}133$), $-12.29$\,pts complement ($407$) & \textbf{Supported (LLM-judged Haiku)} \\
+Audited single-session preservation (\texttt{H-LME-1}) & Zero audited failures from missing stored detail across 126 pre-specified atomic LME single-session Qs on either reader (excluding 30 \texttt{SS-Pref}; 8 non-answer rounds $>19{,}500$-char write cap) & \textbf{Supported} \\
+Reader portability on frozen Facts (RQ2) & Haiku$\to$Sonnet on identical Facts: $+2.4$--$4.8$\,pts Codex ($+2.7$--$8.6$\,pts Haiku); LME $k=26$ $92.80\%$ micro ($93.81\%$ macro); LoCoMo $87.66\%$ (not comparable across protocols) & \textbf{Supported} \\
+Pre-specified LME primary contrast (RQ3) & \faparm{} vs.\ \rawk{20}, Haiku reader, strict $n=339$: $299/339$ vs.\ $294/339$, $+1.47$\,pts $[-1.18,+4.13]$, $p=0.4049$ & \textbf{Superiority not established} \\
+Index-only Abstractions vs.\ equal $k=26$ (\texttt{H-LME-2}, \texttt{H-LoCoMo-2}) & LME evidence ties $409/438$ ($7$ vs.\ $7$, $p=1.00$); LoCoMo Cat~1 $112/282$ vs.\ $113/282$ ($p=1.00$, $26.00/26$ slots); Haiku LME multi-session $-7.52$\,pts ($p=0.021$); failed pre-spec superiority rule & \textbf{No lift (index-only)} \\
+Knowledge-update $\ge$ overall (\texttt{H-LME-3}) & $89.7\%$--$92.3\%$ ($70$--$72/78$) across all 6 LME runs; passes all 3 Haiku arms \& Sonnet \faparm{}; below Sonnet overall on raw $k=20$ ($-0.17$/$-0.74$\,pts, 1 item) \& $k=26$ ($-3.06$/$-2.82$\,pts) & \textbf{90--92\%; below Sonnet overall} \\
+Provenance retraction boundary (RQ4) & BEMULA lite ($31$ encountered, $1$ skipped, $30$ scored, $21$ eligible): $165/165$ listed descendants \& $36/36$ echoes retracted; $69/69$ substring-clean; $28/69$ (Haiku) / $23/69$ (Sonnet) explicit disclosures ($+1$ malf.) & \textbf{Floor confirmed; semantic gap} \\
+Perspectives \& Goals end-to-end & Formally specified and storage-enforced (Lean~4 + Rust/PG oracle); Perspective retrieval disabled or outside scope in passive QA & \textbf{Specified; Follow-up} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Pre-specified and key paired QA contrasts across LongMemEval-S and LoCoMo.} Differences ($\Delta$) are left minus right in percentage points with 95\% question-bootstrap CIs ($10{,}000$ resamples over sorted IDs, seed~26) and exact two-sided McNemar $p$. LoCoMo rows report post-hoc exact 10-conversation sign-flip $p_{\mathrm{conv}}$ (minimum $2/1{,}024=0.00195$) for every contrast.}
+\label{tab:registered-contrasts}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+\textbf{Contrast (Left vs.\ Right)} & \textbf{Cohort / Judge} & \textbf{L/R} & \textbf{Disc.} & \textbf{$\Delta$ [95\% CI] (pts)} & \textbf{$p_{\mathrm{McN}}$} & \textbf{$p_{\mathrm{conv}}$} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A: LongMemEval-S 500 (pre-specified primary contrast \& equal-budget index-only Abstraction test)}} \\
+\faparm{} vs.\ \rawk{20} (\textbf{Primary}) & Strict ($339$), H/Codex & 299/294 & 14:9 & $+1.47$ $[-1.18,+4.13]$ & $0.4049$ & --- \\
+\faparm{} vs.\ \rawk{20} (unequal) & Evid.\ ($438$), retr. & 409/399 & 10:0 & $+2.28$ $[+0.91,+3.88]$ & $0.0020$ & --- \\
+\faparm{} vs.\ \rawk{26} (\texttt{H-LME-2}) & Evid.\ ($438$), retr. & 409/409 & 7:7 & $0.00$ $[-1.60,+1.60]$ & $1.0000$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & Multi-S ($133$), H/Codex & 106/116 & 3:13 & $-7.52$ $[-13.53,-2.26]$ & $0.0213$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & All ($500$), H/Codex & 435/445 & 18:28 & $-2.00$ $[-4.60,+0.60]$ & $0.1839$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & All ($500$), H/Haiku & 413/407 & 35:29 & $+1.20$ $[-1.80,+4.40]$ & $0.5323$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & All ($500$), S/Codex & 459/464 & 10:15 & $-1.00$ $[-3.00,+1.00]$ & $0.4244$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & All ($500$), S/Haiku & 447/450 & 17:20 & $-0.60$ $[-3.00,+1.80]$ & $0.7428$ & --- \\
+\faparm{} vs.\ \rawk{26} (equal max) & Strict ($339$), S/Codex & 316/315 & 9:8 & $+0.29$ $[-2.06,+2.65]$ & $1.0000$ & --- \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B: LoCoMo 1,540 (selection pipeline vs.\ full context \& equal-budget index-only Abstraction test)}} \\
+\rawk{20} vs.\ \texttt{fullctx-captions} & All ($1{,}540$), H/Codex & 1287/1156 & 262:131 & $+8.51$ $[+5.97,+11.04]$ & $3.6{\times}10^{-11}$ & $0.0039$ \\
+\rawk{20} vs.\ \texttt{fullctx-captions} & All ($1{,}540$), H/Haiku & 1188/1027 & 316:155 & $+10.45$ $[+7.66,+13.18]$ & $9.7{\times}10^{-14}$ & $0.0020$ \\
+\rawk{20} vs.\ \texttt{fullctx-captions} (\texttt{H-LoCoMo-1}) & Compl.\ ($1{,}133$), H/Codex & 1042/861 & 218:37 & $+15.98$ $[+13.42,+18.53]$ & $2.1{\times}10^{-32}$ & $0.0020$ \\
+\rawk{20} vs.\ \texttt{fullctx-captions} & Incompl.\ ($407$), H/Codex & 245/295 & 44:94 & $-12.29$ $[-17.69,-6.63]$ & $2.5{\times}10^{-5}$ & $0.0039$ \\
+\faparm{} vs.\ \rawk{26} (\texttt{H-LoCoMo-2}) & Cat~1 Evid.\ ($282$), retr. & 112/113 & 11:12 & $-0.35$ $[-3.55,+2.84]$ & $1.0000$ & $1.0000$ \\
+\faparm{} vs.\ \rawk{26} & All ($1{,}540$), H/Codex & 1297/1302 & 50:55 & $-0.32$ $[-1.62,+1.04]$ & $0.6965$ & $0.7578$ \\
+\faparm{} vs.\ \rawk{26} & All ($1{,}540$), H/Haiku & 1211/1199 & 82:70 & $+0.78$ $[-0.78,+2.40]$ & $0.3723$ & $0.2480$ \\
+\faparm{} vs.\ \rawk{26} & All ($1{,}540$), S/Codex & 1339/1350 & 43:54 & $-0.71$ $[-1.95,+0.52]$ & $0.3099$ & $0.2500$ \\
+\faparm{} vs.\ \rawk{26} & All ($1{,}540$), S/Haiku & 1252/1267 & 57:72 & $-0.97$ $[-2.40,+0.52]$ & $0.2176$ & $0.3184$ \\
+\rawk{26} vs.\ \rawk{20} & All ($1{,}540$), S/Codex & 1350/1324 & 55:29 & $+1.69$ $[+0.52,+2.86]$ & $0.0060$ & $0.0273$ \\
+\rawk{26} vs.\ \rawk{20} & All ($1{,}540$), S/Haiku & 1267/1235 & 83:51 & $+2.08$ $[+0.58,+3.57]$ & $0.0072$ & $0.0625$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete 15-run verification ledger.} Primary judge (\texttt{codex:gpt-6.2-astra@low}) had $0$ malformed verdicts on every run. ``e2e'' denotes end-to-end retrieval latency including Abstraction search and origin lineage walk. Interactive answer latency is omitted for Sonnet Message Batches; Sonnet retrieval p50s reflect local contention at \texttt{-{}-case-concurrency 64} (\texttt{547--644\,ms} on LME raw, \texttt{2,321\,ms} on LME \faparm{}; \texttt{435--492\,ms} on LoCoMo raw, \texttt{2,602\,ms} on LoCoMo \faparm{}).}
+\label{tab:full-ledger}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l l r r r r r r l@{}}
+\toprule
+\textbf{Run} & \textbf{Reader} & \textbf{Codex Mic/Mac} & \textbf{Haiku Mic/Mac} & \textbf{$\kappa$} & \textbf{Malf.\ (P/S)} & \textbf{Tok.} & \textbf{Retr.\ p50} & \textbf{Ans.\ p50} \\
+\midrule
+LME \rawk{20} & Haiku & 86.40 / 88.63 & 81.20 / 81.32 & 0.786 & 0 / 1 & 15{,}793 & 60.7\,ms ($c{=}6$) & 1.34\,s \\
+LME \rawk{26} & Haiku & 89.00 / 90.57 & 81.40 / 81.07 & 0.692 & 0 / 1 & 20{,}281 & 47.7\,ms ($c{=}6$) & 1.41\,s \\
+LME \faparm{} & Haiku & 87.00 / 87.94 & 82.60 / 82.97 & 0.790 & 0 / 1 & 19{,}110 & 128.8\,ms (e2e) & 1.39\,s \\
+LME \rawk{20} & Sonnet & 91.20 / 92.78 & 89.20 / 90.27 & 0.864 & 0 / 0 & 15{,}793 & batch ($c{=}64$) & --- \\
+LME \rawk{26} & Sonnet & 92.80 / 93.81 & 90.00 / 90.73 & 0.797 & 0 / 0 & 20{,}281 & batch ($c{=}64$) & --- \\
+LME \faparm{} & Sonnet & 91.80 / 92.82 & 89.40 / 90.85 & 0.799 & 0 / 1 & 19{,}110 & batch ($c{=}64$) & --- \\
+\midrule
+LoCoMo \texttt{fullctx-text} & Haiku & 72.21 / 67.09 & 64.87 / 57.81 & 0.799 & 0 / 1 & 37{,}853 & --- & 1.19\,s \\
+LoCoMo \texttt{fullctx-captions} & Haiku & 75.06 / 68.36 & 66.69 / 58.58 & 0.777 & 0 / 0 & 40{,}620 & --- & 1.24\,s \\
+LoCoMo \rawk{20} & Haiku & 83.57 / 78.63 & 77.14 / 70.56 & 0.764 & 0 / 1 & 2{,}274 & 44.3\,ms ($c{=}6$) & 0.92\,s \\
+LoCoMo \rawk{26} & Haiku & 84.55 / 78.51 & 77.86 / 70.35 & 0.763 & 0 / 1 & 2{,}735 & 44.0\,ms ($c{=}6$) & 0.90\,s \\
+LoCoMo \faparm{} & Haiku & 84.22 / 78.50 & 78.64 / 71.45 & 0.775 & 0 / 2 & 2{,}773 & 123.1\,ms (e2e) & 0.92\,s \\
+LoCoMo \rawk{50} & Haiku & 85.71 / 80.03 & 80.65 / 73.11 & 0.774 & 0 / 0 & 4{,}546 & 43.9\,ms ($c{=}6$) & 0.91\,s \\
+LoCoMo \rawk{20} & Sonnet & 85.97 / 82.33 & 80.19 / 74.79 & 0.770 & 0 / 1 & 2{,}276 & batch ($c{=}64$) & --- \\
+LoCoMo \rawk{26} & Sonnet & 87.66 / 83.78 & 82.27 / 77.20 & 0.750 & 0 / 0 & 2{,}737 & batch ($c{=}64$) & --- \\
+LoCoMo \faparm{} & Sonnet & 86.95 / 82.89 & 81.30 / 76.01 & 0.756 & 0 / 0 & 2{,}774 & batch ($c{=}64$) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{LongMemEval-S 500 per-type accuracy (\%, Codex primary / Haiku secondary) and abstention accuracy ($n=30$, Codex).}}
+\label{tab:lme-types}
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{Arm (Reader)} & \textbf{SS-Asst (56)} & \textbf{SS-User (70)} & \textbf{SS-Pref (30)} & \textbf{Know-Upd (78)} & \textbf{Multi-S (133)} & \textbf{Temp (133)} & \textbf{Abst.\ (30)} \\
+\midrule
+\rawk{20} (Haiku) & 98.21 / 94.64 & 95.71 / 95.71 & 86.67 / 60.00 & 91.03 / 87.18 & 80.45 / 75.19 & 79.70 / 75.19 & 90.00 \\
+\rawk{26} (Haiku) & 98.21 / 92.86 & 98.57 / 94.29 & 86.67 / 60.00 & 92.31 / 85.90 & 87.22 / 78.95 & 80.45 / 74.44 & 93.33 \\
+\faparm{} (Haiku) & 98.21 / 94.64 & 94.29 / 95.71 & 80.00 / 66.67 & 89.74 / 85.90 & 79.70 / 72.93 & 85.71 / 81.95 & 90.00 \\
+\rawk{20} (Sonnet) & 100.0 / 100.0 & 97.14 / 94.29 & 93.33 / 86.67 & 91.03 / 88.46 & 87.97 / 86.47 & 87.22 / 85.71 & 90.00 \\
+\rawk{26} (Sonnet) & 100.0 / 98.21 & 98.57 / 97.14 & 93.33 / 86.67 & 89.74 / 87.18 & 90.98 / 87.22 & 90.23 / 87.97 & 93.33 \\
+\faparm{} (Sonnet) & 100.0 / 98.21 & 97.14 / 95.71 & 90.00 / 90.00 & 92.31 / 89.74 & 88.72 / 84.96 & 88.72 / 86.47 & 86.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{LoCoMo 1,540 per-category LLM-judge accuracy (\%, Codex primary / Haiku secondary) and pre-specified overall lexical overlap metrics (\%).} Macro $J$ is the unweighted mean of the four category judge accuracies. Under Haiku~5.5, Mem0's memory prompt produces $2.36\times$ longer replies than its full-context prompt ($29.07$ vs.\ $12.32$ mean words), reversing lexical F1/BLEU-1 relative to both LLM judges; terse Sonnet~5.5 replies ($15.94$--$16.39$ mean words) win on both judges and all three lexical metrics.}
+\label{tab:locomo-cats}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+\textbf{Arm (Reader)} & \textbf{Cat 1 (282)} & \textbf{Cat 2 (321)} & \textbf{Cat 3 (96)} & \textbf{Cat 4 (841)} & \textbf{Micro $J$} & \textbf{Macro $J$} & \textbf{Mem0 F1} & \textbf{BLEU-1} & \textbf{LoCoMo F1} \\
+\midrule
+\texttt{fullctx-text} (Haiku) & 77.66 / 60.64 & 63.55 / 57.01 & 51.04 / 41.67 & 76.10 / 71.94 & 72.21 / 64.87 & 67.09 / 57.81 & 38.98 & 29.74 & 41.16 \\
+\texttt{fullctx-captions} (Haiku) & 80.50 / 59.93 & 63.24 / 57.32 & 48.96 / 41.67 & 80.74 / 75.39 & 75.06 / 66.69 & 68.36 / 58.58 & 40.91 & 31.27 & 42.96 \\
+\rawk{20} (Haiku) & 80.50 / 62.77 & 79.13 / 76.95 & 66.67 / 58.33 & 88.23 / 84.19 & 83.57 / 77.14 & 78.63 / 70.56 & 32.79 & 24.34 & 35.36 \\
+\rawk{26} (Haiku) & 81.21 / 64.54 & 80.69 / 77.57 & 62.50 / 54.17 & 89.66 / 85.14 & 84.55 / 77.86 & 78.51 / 70.35 & 33.43 & 25.12 & 36.61 \\
+\faparm{} (Haiku) & 82.62 / 66.67 & 80.06 / 80.06 & 62.50 / 54.17 & 88.82 / 84.90 & 84.22 / 78.64 & 78.50 / 71.45 & 33.03 & 24.74 & 36.47 \\
+\rawk{50} (Haiku) & 85.11 / 73.40 & 82.87 / 79.13 & 62.50 / 53.12 & 89.66 / 86.80 & 85.71 / 80.65 & 80.03 / 73.11 & 34.96 & 26.23 & 37.70 \\
+\rawk{20} (Sonnet) & 84.04 / 67.73 & 83.18 / 81.00 & 72.92 / 64.58 & 89.18 / 85.85 & 85.97 / 80.19 & 82.33 / 74.79 & 44.47 & 36.64 & 47.24 \\
+\rawk{26} (Sonnet) & 86.17 / 73.40 & 83.80 / 82.87 & 73.96 / 65.62 & 91.20 / 86.92 & 87.66 / 82.27 & 83.78 / 77.20 & 44.74 & 36.95 & 47.95 \\
+\faparm{} (Sonnet) & 85.82 / 70.92 & 83.49 / 80.69 & 71.88 / 65.62 & 90.37 / 86.80 & 86.95 / 81.30 & 82.89 / 76.01 & 44.98 & 36.76 & 47.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Cross-reader paired gains (Sonnet~5.5 minus Haiku~5.5 over identical retrieved Facts).} All six LoCoMo contrasts remain significant ($p_{\mathrm{conv}}\le 0.0078$) under exact 10-conversation sign-flip permutation tests.}
+\label{tab:cross-reader}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+\textbf{Benchmark / Arm} & \textbf{Judge} & \textbf{Sonnet : Haiku} & \textbf{$\Delta$ (pts)} & \textbf{95\% CI (pts)} & \textbf{$p_{\mathrm{McN}}$} & \textbf{$p_{\mathrm{conv}}$} \\
+\midrule
+LME \rawk{20} & Codex / Haiku & 33:9 / 53:13 & $+4.80$ / $+8.00$ & $[+2.4,+7.4]$ / $[+5.0,+11.2]$ & $2.7{\times}10^{-4}$ / $7.2{\times}10^{-7}$ & --- \\
+LME \rawk{26} & Codex / Haiku & 29:10 / 58:15 & $+3.80$ / $+8.60$ & $[+1.4,+6.4]$ / $[+5.4,+12.0]$ & $3.4{\times}10^{-3}$ / $4.1{\times}10^{-7}$ & --- \\
+LME \faparm{} & Codex / Haiku & 31:7 / 49:15 & $+4.80$ / $+6.80$ & $[+2.4,+7.2]$ / $[+3.8,+10.0]$ & $1.2{\times}10^{-4}$ / $2.4{\times}10^{-5}$ & --- \\
+\midrule
+LoCoMo \rawk{20} & Codex / Haiku & 70:33 / 99:52 & $+2.40$ / $+3.05$ & $[+1.1,+3.7]$ / $[+1.5,+4.6]$ & $3.4{\times}10^{-4}$ / $1.6{\times}10^{-4}$ & $.0078$ / $.0020$ \\
+LoCoMo \rawk{26} & Codex / Haiku & 74:26 / 125:57 & $+3.12$ / $+4.42$ & $[+1.9,+4.4]$ / $[+2.7,+6.1]$ & $1.7{\times}10^{-6}$ / $5.1{\times}10^{-7}$ & $.0039$ / $.0020$ \\
+LoCoMo \faparm{} & Codex / Haiku & 76:34 / 99:58 & $+2.73$ / $+2.66$ & $[+1.4,+4.1]$ / $[+1.1,+4.2]$ & $7.7{\times}10^{-5}$ / $1.3{\times}10^{-3}$ & $.0039$ / $.0039$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Consolidation, retrieval-adapter, operational, and audit statistics (Sections~\ref{sec:protocol}--\ref{sec:results}).} Records exact offline consolidation counts and ledger spend, \faparm{} adapter settings and realized slot fill, execution concurrency/batching, operational boundary disclosures, and item-level audit IDs.}
+\label{tab:protocol-stats}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Category / Parameter} & \textbf{Observed Value / Specification} \\
+\midrule
+LME offline consolidation (Haiku~5.5) & $27{,}962$ Abstractions ($27{,}462$ session-part across all session groups, of which $3{,}605$ split into multiple parts, plus $500$ case timelines) and $500$ unretrieved Perspectives; $28{,}709$ LLM calls ($0$ refused); est.\ Anthropic list-rate ledger spend $\$16.43$ ($\$16.429986$, including timelines and Perspectives). \\
+\addlinespace[2pt]
+LoCoMo offline consolidation (Haiku~5.5) & $282$ Abstractions and $10$ unretrieved Perspectives; $292$ LLM calls ($0$ refused); est.\ Anthropic list-rate ledger spend $\$0.11$ ($\$0.108956$). \\
+\addlinespace[2pt]
+\faparm{} origin-selection rule & Top-20 direct Facts plus up to $6$ live origin Facts from depth-1 \texttt{origin} ancestor walk (limit $50$) over top-3 matching Abstractions in lineage-walk order, skipping duplicates, non-Facts, and forgotten handles, without query reranking (max $26$ Facts). \\
+\addlinespace[2pt]
+Realized \faparm{} slot fill & LongMemEval-S: mean $24.01/26$ rounds ($298/500$ cases returned $<26$). LoCoMo: $26.00/26$ turns on all $1{,}540/1{,}540$ questions. \\
+\addlinespace[2pt]
+Execution concurrency \& batching & Haiku~5.5 online retrieval concurrency $c=6$; Sonnet~5.5 via Anthropic Message Batches ($50\%$ list discount) at retrieval concurrency $c=64$ over reused stores. \\
+\addlinespace[2pt]
+LoCoMo Sonnet batch deduplication & $11$ repeated \texttt{conv-48} question texts deduplicated into $1{,}529$ unique answer requests across $25$ batches per run ($4{,}587$ requests across $75$ batches, $0$ refusals). \\
+\addlinespace[2pt]
+LongMemEval-S length caps & Ingest: $8$ rounds exceeded $19{,}500$-char write cap ($0$ labeled answer rounds). Read: $8{,}000$-char truncation shortened $41/50/41$ search hits across \texttt{raw}/\texttt{raw-k26}/\texttt{fap} ($0$ labeled answer rounds). \\
+\addlinespace[2pt]
+Sonnet API safeguard refusal & One single-session item (\texttt{ec81a493}, labeled hit at zero-based rank $0$, $0$, and $19$ in chronologically sorted \texttt{fap}) triggered an empty cyber-safeguard refusal (\texttt{stop\_reason: "refusal"}, $0$ output tokens) on all $3$ LME Sonnet runs; counted wrong without retry. \\
+\addlinespace[2pt]
+Harness retry disclosure & One initial \texttt{locomo-fap-sonnet} launch exited before submitting any API batch due to an MCP client session-eviction race at $c=64$; after adding a per-owner connection lock, the retry reused the same run name rather than minting a new name ($0$ prior spend or submissions). \\
+\addlinespace[2pt]
+Item-level audits \& sensitivity checks (Sec.~\ref{sec:results}) & LME \texttt{H-LME-1} Haiku \rawk{20} Codex misses: \texttt{5d3d2817} (missed top-20, recovered at $k=26$), \texttt{58ef2f1c}, \texttt{c14c00dd}, \texttt{1903aded} (untruncated evidence at rank 0--1). LME primary sensitivity (\faparm{} vs.\ \rawk{20}, excluding shared transcripts, $n=291$): $12{:}8$ discordant, $+1.37$\,pts $[-1.72,+4.47]$, $p=0.5034$; full strict evidence cohort ($n=301$): \faparm{} vs.\ \rawk{26} $282/301$ vs.\ $281/301$ ($p=1.00$), vs.\ \rawk{20} $274/301$ ($p=0.0078$). Haiku \texttt{multi-session} \rawk{26}-only wins ($13$): $3$ missed evidence (on \texttt{2ce6a0f2}, \texttt{gpt4\_59c863d7}, \faparm{} added $0$ origins), $6$ misaggregated with complete evidence, $1$ neither complete, $3$ abstention/unlabeled. BEMULA lite skipped unmapped implicit target: \texttt{profile-0010:inst0} ($31\to 30$ scored $\to 21$ eligible); malformed judge probe (both judges): \texttt{profile-0056:inst0:efficacy:1}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Published Evaluation Protocol Heterogeneity}
+\label{app:audit}
+
+Table~\ref{tab:vendor-audit} summarizes representative published LongMemEval-S and LoCoMo evaluation setups (accessed December 5, 2026) to illustrate how widely answer readers, LLM judges, context budgets, and aggregation rules vary across the literature; none of these figures are rank-comparable across papers or against our controlled runs.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Representative published LongMemEval-S and LoCoMo evaluation protocols.} Listed strictly to illustrate protocol heterogeneity (readers, judges, aggregation rules, and context budgets), never for cross-paper ranking.}
+\label{tab:vendor-audit}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\linewidth}{@{}l l r l l X@{}}
+\toprule
+\textbf{Benchmark} & \textbf{System} & \textbf{Score} & \textbf{Reader} & \textbf{Judge} & \textbf{Protocol Note / Source} \\
+\midrule
+LME-S & Full history & 60.6 & GPT-4o & \texttt{gpt-4o-08-06} & Authors' full-history baseline \citep{wu2024longmemeval} \\
+LME-S & Zep & 71.2 / 90.2 & \texttt{4o} / \texttt{gpt-5.4} & unspec.\ / \texttt{5.4} CoT & 19-pt difference across 2025/2026 evaluations \citep{rasmussen2025zep,zep2026benchmarks} \\
+LME-S & Mastra OM & 94.87 (93.6) & \texttt{gpt-5-mini} & GPT-4o & Unweighted macro ($468/500=93.6$ micro) \citep{mastra2026om} \\
+LME-S & Supermemory & 94.0 & Sonnet 5.5 & \texttt{gpt-4o-08-06} & $5{,}012$ ctx tok; search p50 488\,ms \citep{supermemory2026lme} \\
+LME-S & MemMachine v0.2 & 93.0 & \texttt{gpt-5-mini} & unspecified & Reported as ``Ablation best'' \citep{wang2026memmachine} \\
+LME-S & Hindsight & 91.4 & Gemini 3 Pro & GPT-OSS-120b & arXiv preprint evaluation \citep{latimer2025hindsight} \\
+LME-S & Honcho & 90.4 & Haiku 4.5 & unspecified & Vendor evaluation report \citep{honcho2026evals} \\
+\midrule
+LoCoMo & Full ctx (Mem0) & 72.90 & \texttt{gpt-4o-mini} & \texttt{4o-mini} & $26{,}031$ tok; total p50 9.87\,s \citep{chhikara2025mem0} \\
+LoCoMo & Mem0 / +Graph & 66.88 / 68.44 & \texttt{gpt-4o-mini} & \texttt{4o-mini} & Original arXiv evaluation \citep{chhikara2025mem0} \\
+LoCoMo & Zep & 94.7 & \texttt{gpt-5.4} & \texttt{5.4} CoT & Updated vendor benchmark suite \citep{zep2026benchmarks} \\
+LoCoMo & Supermemory & 93.0 (92.6) & Sonnet 5.5 & \texttt{gpt-4o-mini} & $4{,}760$ tok; tuned vs.\ untuned prompt \citep{supermemory2026locomo} \\
+LoCoMo & Letta (files) & 74.0 & \texttt{gpt-4o-mini} & unspecified & Plain filesystem baseline \citep{letta2025blog} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\clearpage
+\section{Cross-Lingual Embedding Geometry and Vector Quantization at Scale}
+\label{app:embeddings}
+
+To evaluate whether \proxiima{}'s dense retrieval substrate sustains recall across languages and scalar-quantized indices, we conducted an independent verification of \texttt{amazon.titan-embed-text-v2:0} (1024-d, measured on our \texttt{eu-west-1} vector cache) against \texttt{mistral-embed} across three controlled checks (Figure~\ref{fig:appendix-embeddings}, Table~\ref{tab:embeddings}):
+{\small
+\begin{enumerate}[itemsep=1.5pt,topsep=3pt]
+  \item \textbf{Single-turn dense recall (LongMemEval-S 100, exact cosine over float32 vectors / float64 accumulation):} Across $94$ eligible queries for \texttt{turn\_any@20} and $87$ for \texttt{turn\_complete@20}, Titan~V2 achieves \texttt{turn\_any@20}\,$=0.9894$ ($93/94$, $+0.0106$ vs.\ same-scorer \texttt{mistral-embed} at $0.9787$) and identical \texttt{turn\_complete@20}\,$=0.8506$ ($74/87$), while trailing on top-10 ranking quality (\texttt{ndcg\_turn@10}: $0.6942$ vs.\ $0.7270$, $-0.0327$; \texttt{mrr\_turn@10}: $0.6321$ vs.\ $0.6649$, $-0.0328$; differences computed before rounding).
+  \item \textbf{Scalar quantization fidelity (Qdrant 1.20.2 SQ8 + float32 rescore vs.\ exact cosine):} Across $1{,}000$ held-out Fact queries and $500$ real LongMemEval-S question queries (zero synthetic padding, zero duplicate date clones), SQ8+rescore exceeds $0.99$ mean top-20 overlap at $5\text{k}$ ($0.9995$ Facts / $0.9964$ queries) and $50\text{k}$ ($0.9981$ / $0.9952$) in a disjoint multi-owner 55k collection, and at $100\text{k}$ ($0.9979$ / $0.9906$) in a separate single-owner mixed-corpus collection ($95{,}074$ distinct LongMemEval-S rounds + $4{,}926$ distinct LoCoMo turns). Across $5\text{k}/50\text{k}/100\text{k}$, SQ8+rescore outperformed unrescored SQ8 on both Facts ($0.9916 / 0.9901 / 0.9917$) and question queries ($0.9856 / 0.9848 / 0.9831$) and approached exact search ($1.0000$).
+  \item \textbf{German and cross-lingual EN/DE retrieval (XQuAD, $n=1{,}190$ across 48 Wikipedia articles; \citealp{artetxe2020xquad}):} The $-0.02$ tolerance margin was pre-specified, whereas \emph{both} the 10{,}000-resample 48-article bootstrap and the three-way decision rule (holds / undecided / misses relative to $-0.02$) were fixed after inspecting Titan point estimates. Under that rule, Titan~V2 holds within $-0.02$ of \texttt{mistral-embed} at $R@20$ in three of four directions (EN$\to$EN, DE$\to$DE, EN$\to$DE) and is \textbf{undecided on DE$\to$EN} ($-0.0126\,[-0.0224,-0.0042]$ straddles the $-0.02$ margin; within Titan, DE$\to$EN vs.\ EN$\to$EN is also undecided at $-0.0118\,[-0.0205,-0.0047]$). Across the four directions, Titan trails Mistral by $3.3$--$4.2$\,pts at $R@1$ ($2.1$--$3.1$\,pts at nDCG@10), while Mistral drops slightly \emph{more} in German relative to English at $R@1$ (DE$\to$DE $-0.0546$, DE$\to$EN $-0.0723$) than Titan (DE$\to$DE $-0.0454\,[-0.0648,-0.0269]$ miss; DE$\to$EN $-0.0689\,[-0.0918,-0.0483]$ miss; DE$\to$EN MRR@10 $-0.0522\,[-0.0693,-0.0369]$ miss). On a 480-paragraph mixed-language diagnostic, Titan returns the German translation first on $75.63\%$ of DE$\to$EN queries. Separately, a single-vector cross-region identity probe between \texttt{eu-west-1} and \texttt{eu-north-1} returned \texttt{bit\_identical=false} ($\max|\Delta|=0.001345$, cosine $0.99992981$); downstream retrieval sensitivity to cross-region differences was not measured.
+\end{enumerate}
+}
+
+\begin{figure}[H]
+  \centering
+  \vspace{-4pt}
+  \includegraphics[width=0.86\linewidth]{figures/fig6_appendix_embeddings.pdf}
+  \caption{\textbf{Cross-lingual retrieval and scalar quantization verification (Appendix~\ref{app:embeddings}).} \textbf{(a)}~XQuAD EN/DE paired differences (Titan~V2 minus \texttt{mistral-embed}, 48-article 95\% bootstrap CIs): $R@20$ holds within the $-2.0$\,pt margin in three directions and is undecided on DE$\to$EN, whereas $R@1$ trails by $3.3$--$4.2$\,pts. \textbf{(b)}~Qdrant 1.20.2 SQ8 + float32 rescore maintains $>0.99$ mean top-20 overlap against exact cosine up to 100k facts/owner (*single-owner mixed-corpus layout at 100k).}
+  \label{fig:appendix-embeddings}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\vspace{-4pt}
+\caption{\textbf{XQuAD EN/DE cross-lingual retrieval ($n=1{,}190$, 48 Wikipedia articles, exact cosine over float32 / float64 accumulation).} Contrasts use a 10{,}000-resample 48-article bootstrap against a pre-specified $-0.02$ tolerance margin (resampling and three-way rule fixed post-hoc; differences computed before rounding).}
+\label{tab:embeddings}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l r r r r l@{}}
+\toprule
+\textbf{Direction} & \textbf{Mistral R@1 / R@20} & \textbf{Titan R@1 / R@20} & \textbf{$\Delta$ R@1 [95\% CI]} & \textbf{$\Delta$ R@20 [95\% CI]} & \textbf{R@20 Verdict ($-0.02$)} \\
+\midrule
+EN $\to$ EN & 0.9437 / 0.9992 & 0.9017 / 0.9950 & $-0.0420$ $[-0.0574,-0.0264]$ & $-0.0042$ $[-0.0088,+0.0000]$ & Holds \\
+DE $\to$ DE & 0.8891 / 0.9966 & 0.8563 / 0.9916 & $-0.0328$ $[-0.0536,-0.0114]$ & $-0.0050$ $[-0.0105,+0.0000]$ & Holds \\
+DE $\to$ EN & 0.8714 / 0.9958 & 0.8328 / 0.9832 & $-0.0387$ $[-0.0692,-0.0079]$ & $-0.0126$ $[-0.0224,-0.0042]$ & \textbf{Undecided} \\
+EN $\to$ DE & 0.8950 / 0.9983 & 0.8613 / 0.9933 & $-0.0336$ $[-0.0557,-0.0128]$ & $-0.0050$ $[-0.0106,-0.0008]$ & Holds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
