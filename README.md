@@ -2,7 +2,7 @@
 
 How much of a conversation should an agent read to answer a question? And when does a summary help it find the right evidence?
 
-This repository accompanies **[Substrate Before Synthesis](paper/main.pdf)** by Heinrich von Helmolt. It contains the evaluation harness, the records behind the paper and the code to check its results. [Read the paper on GitHub](paper/substrate-before-synthesis.md) · [Inspect the protocols](docs/protocols.md) · [Run a new experiment](docs/running.md)
+This repository accompanies **[Substrate Before Synthesis](https://arxiv.org/abs/2612.28614)** by Heinrich von Helmolt, available on arXiv as 2612.28614. It contains the evaluation harness, the records behind the paper and the code to check its results. [Read the paper on GitHub](paper/substrate-before-synthesis.md) · [Inspect the protocols](docs/protocols.md) · [Run a new experiment](docs/running.md)
 
 ## Reproduce the results
 
@@ -44,4 +44,4 @@ This regenerates six PDF and PNG figures from the committed inputs. With TeX Liv
 
 ## Citation and licensing
 
-Please cite [the paper](CITATION.cff) and identify the commit used for a reproduction. Original benchmark code is licensed under [Apache-2.0](LICENSE). The paper, result records and third-party material are separate. See [NOTICE](NOTICE) and [dataset sources](docs/data.md#sources).
+Please cite [the paper on arXiv](https://arxiv.org/abs/2612.28614) and identify the commit used for a reproduction. GitHub's *Cite this repository* button exports the entry from [CITATION.cff](CITATION.cff) as BibTeX or APA. Original benchmark code is licensed under [Apache-2.0](LICENSE). The paper, result records and third-party material are separate. See [NOTICE](NOTICE) and [dataset sources](docs/data.md#sources).

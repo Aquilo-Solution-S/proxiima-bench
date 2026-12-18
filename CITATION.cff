@@ -8,12 +8,14 @@ authors:
     affiliation: "Aquilo Solution.S GmbH, Germany"
 repository-code: "https://github.com/Aquilo-Solution-S/proxiima-bench"
 preferred-citation:
-  type: unpublished
+  type: article
   title: "Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity"
   authors:
     - family-names: "von Helmolt"
       given-names: "Heinrich"
       affiliation: "Aquilo Solution.S GmbH, Germany"
+  journal: "arXiv preprint arXiv:2612.28614"
   year: 2026
   month: 12
-  url: "https://github.com/Aquilo-Solution-S/proxiima-bench/blob/main/paper/main.pdf"
+  doi: "10.48550/arXiv.2612.28614"
+  url: "https://arxiv.org/abs/2612.28614"
